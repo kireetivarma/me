@@ -47,6 +47,20 @@ if (existsSync(join(dist, 'index.html'))) {
   });
 }
 
+// View mode: every page that has a story keeps its real content, and no story file may be missing.
+const storyPages = ['index.html', 'about/index.html', ...readdirSync(workSrc).filter((f) => f.endsWith('.mdx')).map((f) => `work/${f.replace(/\.mdx$/, '')}/index.html`)];
+for (const p of storyPages.filter((p) => existsSync(join(dist, p)))) {
+  const $ = cheerio.load(readFileSync(join(dist, p), 'utf8'));
+  if (!$('#story-data').length) errors.push(`${p}: story layer missing`);
+  if (!$('#page main h1').length) errors.push(`${p}: page content missing under the story`);
+}
+const storySrc = ['app.js', 'stories.js', 'press.ts'].map((f) => readFileSync(new URL(`../src/story/${f}`, import.meta.url), 'utf8')).join('\n');
+const logos = [...storySrc.matchAll(/"i": "([\w-]+)"(?:, "x": "(\w+)")?/g)].map((m) => `logo/${m[1]}.${m[2] ?? 'webp'}`);
+const screens = [...storySrc.matchAll(/(?:thumb:|\bimg\(|PHONE\('img',|PHONE\('pan',|LAP\('img',|FREE\('float',)\s*'([\w-]+)'/g)].filter((m) => !m[1].endsWith('-')).map((m) => `img/${m[1]}.webp`);
+for (const f of new Set([...logos, ...screens, 'img/screens.webp', 'img/states.webp'])) {
+  if (!existsSync(join(dist, 'story', f))) errors.push(`missing dist/story/${f}`);
+}
+
 if (errors.length) {
   console.error('verify-dist FAILED:\n' + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);

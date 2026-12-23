@@ -1,0 +1,71 @@
+---
+/**
+ * Story mode for one page. The page in #page is "Read" and is never altered; this adds the
+ * story above it, plus the switch between the two. See src/story/README.md.
+ */
+import { getCollection } from 'astro:content';
+import { profile } from '../data/profile';
+import { storyPress } from '../story/press';
+import { S, LIFE } from '../story/stories.js';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const all = storyPress(await getCollection('work'));
+const press = id === 'home' ? all : all.filter((p) => p.w === id);
+const project = (S as Record<string, { ch: { h: string }[] }>)[id];
+if (id !== 'home' && id !== 'about' && !project) throw new Error(`No story for "${id}". Add one in src/story/stories.js.`);
+const first = id === 'home' ? '' : id === 'about' ? LIFE[0].h : project.ch[0].h;
+const data = JSON.stringify({ id, press, calendly: profile.social.calendly, email: profile.email }).replace(/</g, '\\u003c');
+---
+
+<div id="story" data-mode="story">
+  <p class="boot" aria-hidden="true">
+    {id === 'home' ? <><b>200M+</b>people reached by products I shipped.</> : <Fragment set:html={first} />}
+  </p>
+</div>
+<script is:inline type="application/json" id="story-data" set:html={data} />
+
+<script>
+  import css from '../story/app.css?inline';
+  import shell from '../story/shell.html?raw';
+  import { start } from '../story/app.js';
+
+  const host = document.getElementById('story')!;
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>${css}</style>${shell}`;
+  start(host, root, document.getElementById('page')!, JSON.parse(document.getElementById('story-data')!.textContent!));
+  (window as unknown as { __storyReady: boolean }).__storyReady = true;
+</script>
+
+<style is:global>
+  #story { display: none; }
+  html[data-view] #story { display: block; }
+  html[data-view='read'] .boot { display: none; }
+  html[data-view='story'] { background: #050608; }
+  /* The page waits just below the screen, then slides up at the end of the story. */
+  html[data-view='story'] #page {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    overflow: hidden;
+    transform: translateY(100%);
+    pointer-events: none;
+    background: var(--bg);
+  }
+  /* Same place and size as the story's first line, so nothing jumps when it starts. */
+  .boot {
+    min-height: 100svh;
+    padding: 72px max(5vw, 20px) 0;
+    background: #050608;
+    color: #f4f6f9;
+    font: 600 clamp(29px, 4.5vw, 60px) / 1.03 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .boot b { display: block; font-size: clamp(62px, min(15vw + 34px, 12svh), 218px); line-height: 0.86; letter-spacing: -0.075em; margin: 0 0 0.09em -0.05em; font-weight: 600; }
+  @media (min-width: 860px) and (min-aspect-ratio: 11/10) {
+    .boot { padding-top: 24svh; padding-inline: max(5vw, calc(50vw - 620px)) 52vw; }
+  }
+  html[data-view='read'] #consent-banner { bottom: 5.2rem; }
+</style>
