@@ -50,7 +50,7 @@ export const journey: Milestone[] = [
     title: 'Product Agency & Founding Imux',
     role: 'Founder, Product & Design · Cofounder, Imux',
     description:
-      'Founded a product & design agency: helped 50K cab drivers recover taxes with Cabdost; designed Leucine\'s CLEEN OS (cleaning validation for FDA audits) and Incola (an Australian pay-later for rental deposits); built a data-collection PWA for a medical NGO; and shipped bite-sized founder learning with Station91 and Tymline. In the same stretch I co-founded Imux, a natural-language interface to databases (NLiDB) SaaS: designed the B2B product 0-to-1, demoed to enterprise customers, and raised seed funding.',
+      'Founded Coalition House Private Limited, a product & design firm. Client work: helped 50K cab drivers recover taxes with Cabdost; designed Leucine\'s CLEEN OS (cleaning validation for FDA audits) and Incola (an Australian pay-later for rental deposits); built a data-collection PWA for a medical NGO. Our own products, which I co-founded: Tymline, social timelines; Imux, a natural-language interface to databases (NLiDB) demoed to enterprise customers and seed-funded; and Station91, bite-sized learning for founders.',
     workSlugs: ['cabdost', 'station91', 'imux', 'swasth', 'incola', 'tymline'],
     highlight: '100k+ users · 10 products · 5 fundraised · seed-funded Imux',
     team: {
@@ -66,7 +66,7 @@ export const journey: Milestone[] = [
   },
   {
     id: 'oneplus',
-    years: '2019–2025',
+    years: '2019–2023, 2024–2025',
     title: 'OnePlus at global scale',
     role: 'PM → Senior PM → Lead, Product Strategy',
     description:

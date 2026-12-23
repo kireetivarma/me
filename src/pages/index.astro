@@ -3,14 +3,21 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import JourneySection from '../components/JourneySection.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import LeadWork from '../components/LeadWork.astro';
+import WorkIndex from '../components/WorkIndex.astro';
+import PullQuote from '../components/PullQuote.astro';
 import BrandGrid from '../components/BrandGrid.astro';
-import PressStrip from '../components/PressStrip.astro';
+import PressFrontPage from '../components/PressFrontPage.astro';
 import LifecycleCoverage from '../components/LifecycleCoverage.astro';
 import ContactSection from '../components/ContactSection.astro';
 import PostCard from '../components/PostCard.astro';
 
 const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const LEADS = ['oneplus-shelf', 'live-alerts-shelf-food-transit-music', 'product-f'];
+const leads = LEADS.map((id) => work.find((w) => w.id === id)!);
+const rest = work.filter((w) => !LEADS.includes(w.id));
+// Featured projects first, then portfolio order.
+const index = [...rest.filter((w) => w.data.featured), ...rest.filter((w) => !w.data.featured)].slice(0, 8);
 const HOME_HIDDEN_CATEGORIES = ['Personal', 'Review', 'Tech'];
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .filter((p) => p.data.categories.some((c) => !HOME_HIDDEN_CATEGORIES.includes(c)))
@@ -26,26 +33,32 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 >
   <Hero />
 
-  <JourneySection />
+  <PressFrontPage projects={work} />
 
   <section class="section" id="work">
     <div class="container">
-      <p class="section-label reveal">// selected work</p>
-      <h2 class="section-title reveal">Products, partnerships &amp; everything between</h2>
-      <p class="section-sub reveal">
-        20+ products across consumer tech, AI, fintech and design. Filter by what you care about.
-      </p>
-      <a href="/work/product-f/" class="now-building reveal">
-        <span class="nb-label art-mono">// currently building</span>
-        <span class="nb-name">Product f ( )</span>
-        <span class="nb-desc">The AI operating system for product teams. Waitlist open →</span>
-      </a>
-      <ProjectGrid projects={work} />
+      <h2 class="section-title reveal">Selected work</h2>
+      <p class="section-sub reveal">Three products that show how I work, from a system surface to an AI platform.</p>
+      <LeadWork projects={leads} />
     </div>
   </section>
 
+  <section class="section quote-band">
+    <div class="container">
+      <PullQuote author="Ramagopala Reddy Palukuru" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title index-title reveal">More work</h2>
+      <WorkIndex projects={index} total={work.length} />
+    </div>
+  </section>
+
+  <JourneySection />
+
   <BrandGrid />
-  <PressStrip />
 
   <LifecycleCoverage projects={work} />
 
@@ -53,7 +66,6 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
     posts.length > 0 && (
       <section class="section">
         <div class="container">
-          <p class="section-label reveal">// latest writing</p>
           <h2 class="section-title reveal">Notes from the field</h2>
           <div class="latest-grid stagger">
             {posts.map((p) => (
@@ -72,42 +84,16 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 </BaseLayout>
 
 <style>
-  .now-building {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background:
-      linear-gradient(90deg, rgba(139, 92, 246, 0.08), transparent 55%),
-      var(--bg-card);
-    padding: 1rem 1.3rem;
-    margin-bottom: 1.8rem;
-    text-decoration: none;
-    transition: border-color 0.25s, background 0.25s;
+  .index-title {
+    margin-bottom: 1.4rem;
   }
-  .now-building:hover {
-    border-color: var(--border-hover);
-  }
-  .nb-label {
-    font-size: var(--text-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #8b5cf6;
-  }
-  .nb-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    color: var(--text-1);
-  }
-  .nb-desc {
-    font-size: var(--text-sm);
-    color: var(--text-2);
+  .quote-band {
+    padding: var(--space-section) 0;
   }
   .latest-grid {
+    margin-top: 1.4rem;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
   }

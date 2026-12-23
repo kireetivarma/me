@@ -7,7 +7,7 @@ const { title = "What I'd do differently" } = Astro.props;
 ---
 
 <aside class="lesson">
-  <span class="lesson-label art-mono">// {title.toLowerCase()}</span>
+  <span class="lesson-label art-mono">{title}</span>
   <div class="lesson-body">
     <slot />
   </div>
@@ -24,9 +24,7 @@ const { title = "What I'd do differently" } = Astro.props;
   .lesson-label {
     display: block;
     font-size: var(--text-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #fbbf24;
+    color: var(--text-2);
     margin-bottom: 0.6rem;
   }
   .lesson-body :global(p) {

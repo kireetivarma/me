@@ -51,7 +51,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort(
 
       <div class="nf-grid">
         <div class="nf-block">
-          <p class="section-label art-mono">// case studies</p>
+          <p class="section-label art-mono">Case studies</p>
           <ul class="nf-list">
             {work.map((p) => (
               <li>
@@ -62,7 +62,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort(
         </div>
 
         <div class="nf-block">
-          <p class="section-label art-mono">// reach me</p>
+          <p class="section-label art-mono">Reach me</p>
           <ul class="nf-list">
             <li><a href={`mailto:${profile.email}`}>Email ↗</a></li>
             <li><a href={profile.social.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>

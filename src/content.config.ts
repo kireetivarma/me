@@ -48,6 +48,8 @@ const work = defineCollection({
     art: z.string(),
     /** Self-hosted hero video (path under /public, e.g. /media/foo.mp4). Takes priority over gallery/art as the hero. */
     heroVideo: z.string().optional(),
+    /** Still frame shown until the hero video plays (it only plays while on screen). */
+    heroPoster: z.string().optional(),
     /** Gallery shown as the case-study hero (replaces the component-art when present). */
     gallery: z
       .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
@@ -56,7 +58,33 @@ const work = defineCollection({
     externalUrl: z.string().url().optional(),
     relatedPosts: z.array(z.string()).default([]),
     /** Verified press links rendered as a "// coverage" list on the case page. */
-    coverage: z.array(z.object({ outlet: z.string(), title: z.string(), url: z.string().url() })).default([]),
+    coverage: z
+      .array(
+        z
+          .object({
+            outlet: z.string(),
+            /** Headline exactly as published. Never paraphrase or shorten it. */
+            title: z.string(),
+            url: z.string().url(),
+            date: z.coerce.date().optional(),
+            author: z.string().optional(),
+            /** Words of the headline that get the highlighter stroke. */
+            highlight: z.string().optional(),
+            /** One sentence, in our own words, on what the story covered. */
+            summary: z.string().optional(),
+            /** Short verbatim phrase from the article, and who said it. */
+            pull: z.string().optional(),
+            pullBy: z.string().optional(),
+            /** True when the article quotes Kireeti by name. */
+            quoted: z.boolean().default(false),
+            /** A figure from the case study, never presented as the outlet's. */
+            stat: z.object({ value: z.string(), label: z.string() }).optional(),
+          })
+          .refine((c) => !c.highlight || c.title.includes(c.highlight), {
+            message: 'highlight must be words that appear in the headline',
+          })
+      )
+      .default([]),
     /** Author's own launch posts (LinkedIn/X), rendered as click-to-expand embeds in the "// announced" section. */
     announcements: z
       .array(

@@ -159,10 +159,11 @@ export const lifecycle: ProjectCoverage[] = [
   },
   {
     slug: 'food-delivery-aod',
-    stages: { discovery: 'led', research: 'led', design: 'supported', build: 'co', test: 'supported', launch: 'led', ops: 'co' },
+    stages: { discovery: 'led', research: 'led', strategy: 'led', design: 'supported', build: 'co', test: 'supported', launch: 'led', ops: 'co' },
     phaseLines: {
       discovery: 'Identified AOD as an untapped ambient surface for live delivery alerts',
       research: 'Led research on food delivery anxiety and lock screen glanceability',
+      strategy: 'Chose the Always-on Display over richer notifications for live order status',
       design: 'Supported visual design of the AOD overlay notification system',
       build: 'Co-built the notification pipeline with platform engineering',
       test: 'Supported compatibility testing across AOD hardware variants',
@@ -220,7 +221,7 @@ export const lifecycle: ProjectCoverage[] = [
       research: 'Led deep-dive research into gig worker ITR filing barriers',
       strategy: 'Defined the agent-assisted self-service tax filing model',
       design: 'Led all UX from the filing flow to the agent dashboard',
-      build: 'Led the full product build as co-founder and product lead',
+      build: 'Led the full product build as product consultant, through Coalition House Private Limited',
       test: 'Co-tested with a pilot cohort of drivers and field agents',
       launch: 'Led the launch across Bengaluru with the founding agent network',
       ops: 'Supported post-launch ops and agent onboarding',

@@ -7,7 +7,7 @@ Currently based in Calgary 🇨🇦 — open to remote-first roles worldwide.
 
 ---
 
-## 🔴 OnePlus (2019–2024)
+## 🔴 OnePlus (2019–2023, 2024–2025)
 - **OnePlus Shelf** — Ground-up UX redesign, 4x MAU growth, enabled Spotify/Zomato/Blinkit integrations
 - **OnePlus Scout** — Scaled global search feature, 200%+ CTR improvement across 50+ countries
 - **Food Delivery on AOD** — India's first always-on-display food tracking, reached 50M+ users at launch
@@ -25,7 +25,7 @@ Currently based in Calgary 🇨🇦 — open to remote-first roles worldwide.
 | [Itihasa Collective](https://app.itihasa.co) | Secure script sharing for filmmakers | 🟢 Live |
 | [Imux](https://imux.io) | Natural language interface to databases | 🔵 Co-Founded |
 | Station91 | Bite-sized learning for founders | 🔵 Co-Founded |
-| Cabdost | FinTech for gig workers | 🔵 Co-Founded |
+| Cabdost | FinTech for gig workers | 🟣 Product Consultant |
 
 ---
 
@@ -35,6 +35,6 @@ Currently based in Calgary 🇨🇦 — open to remote-first roles worldwide.
 ---
 
 ## 📬 Contact
-- Email: hello@kireetivarma.me
+- Email: mail@kireetivarma.me
 - LinkedIn: [linkedin.com/in/kireetivarma](https://linkedin.com/in/kireetivarma)
 - X: [@kireetivarma](https://x.com/kireetivarma)

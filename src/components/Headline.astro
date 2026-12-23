@@ -1,0 +1,11 @@
+---
+/** A published headline with the highlighter stroke over part of it. */
+interface Props {
+  title: string;
+  highlight?: string;
+}
+const { title, highlight } = Astro.props;
+const at = highlight ? title.indexOf(highlight) : -1;
+---
+
+{at < 0 || !highlight ? title : <>{title.slice(0, at)}<mark class="hl">{highlight}</mark>{title.slice(at + highlight.length)}</>}

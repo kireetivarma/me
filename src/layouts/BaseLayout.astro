@@ -86,6 +86,27 @@ const { accent, ...seo } = Astro.props;
       document.querySelectorAll('.reveal, .stagger, .art').forEach((el) => io.observe(el));
     </script>
 
+    <script>
+      // Videos marked data-inview-video play only while they are on screen.
+      // With reduced motion they stay on the poster and get native controls.
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-inview-video]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        videos.forEach((v) => { if (!v.closest('a')) v.controls = true; });
+      } else {
+        const vio = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              const v = e.target as HTMLVideoElement;
+              if (e.isIntersecting) v.play().catch(() => {});
+              else v.pause();
+            }
+          },
+          { threshold: 0.35 }
+        );
+        videos.forEach((v) => vio.observe(v));
+      }
+    </script>
+
     <style>
       main {
         padding-top: 60px;

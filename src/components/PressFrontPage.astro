@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import * as simpleIcons from 'simple-icons';
+import { press } from '../data/press';
+import Headline from './Headline.astro';
+
+interface Props {
+  projects: CollectionEntry<'work'>[];
+}
+const { projects } = Astro.props;
+
+// Official logos dropped into src/assets/press/ replace the text name.
+const files = import.meta.glob<string>('../assets/press/*.svg', { query: '?url', import: 'default', eager: true });
+const logo = (name: string) => files[`../assets/press/${name}.svg`];
+
+const stories = press.map((s) => {
+  const project = projects.find((p) => p.id === s.slug)?.data;
+  const entry = project?.coverage.find((c) => c.outlet === s.outlet);
+  if (!entry?.date || !entry.author || !entry.highlight || !entry.summary || !entry.stat) {
+    throw new Error(`Press story "${s.id}": its coverage entry in work/${s.slug}.mdx needs date, author, highlight, summary and stat.`);
+  }
+  const icon = s.icon ? (simpleIcons as unknown as Record<string, { path: string } | undefined>)[s.icon] : undefined;
+  return { ...s, ...entry, call: project?.decision, date: entry.date, stat: entry.stat, iconPath: icon?.path, logo: logo(s.id), logoDark: logo(`${s.id}-dark`) ?? logo(s.id) };
+});
+
+const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<section class="section press" id="press" aria-labelledby="press-title">
+  <div class="container">
+    <h2 class="section-title reveal" id="press-title">In the press</h2>
+    <p class="section-sub reveal">Ten stories on products I worked on. Pick a publisher to open its story.</p>
+
+    <div class="press-desk" data-press>
+      <div class="press-rail" role="tablist" aria-label="Publishers">
+        {
+          stories.map((s, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`press-tab-${s.id}`}
+              class="press-tab"
+              aria-controls={`press-story-${s.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-outlet={s.outlet}
+              style={`--brand:${s.color};--ink-l:${s.ink};--ink-d:${s.inkDark}`}
+            >
+              {s.logo ? (
+                <>
+                  <img class="tab-logo on-light" src={s.logo} alt={s.outlet} />
+                  <img class="tab-logo on-dark" src={s.logoDark} alt={s.outlet} />
+                </>
+              ) : (
+                <>
+                  {s.iconPath && <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={s.iconPath} /></svg>}
+                  <span class="tab-name">{s.outlet}</span>
+                </>
+              )}
+              {s.mention && <span class="tab-star" title={`Special mention: ${s.mention}`}><span aria-hidden="true">★</span><span class="sr-only">, special mention</span></span>}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="press-stack">
+        {
+          stories.map((s, i) => (
+            <article
+              id={`press-story-${s.id}`}
+              class:list={['paper', { 'is-open': i === 0 }]}
+              aria-labelledby={`press-tab-${s.id}`}
+              data-press-story={s.id}
+              data-date={isoDate(s.date)}
+              style={`--brand:${s.color};--ink-l:${s.ink};--ink-d:${s.inkDark}`}
+            >
+              <header class="masthead">
+                <p class="mast-name">
+                  {s.logo ? (
+                    <>
+                      <img class="on-light" src={s.logo} alt={s.outlet} />
+                      <img class="on-dark" src={s.logoDark} alt={s.outlet} />
+                    </>
+                  ) : (
+                    s.outlet
+                  )}
+                </p>
+                <p class="mast-line">
+                  <time datetime={isoDate(s.date)}>{longDate(s.date)}</time>
+                  <span>{s.section}</span>
+                </p>
+              </header>
+
+              <div class="sheet">
+                <div class="lede">
+                  {s.mention && <p class="stamp">Special mention: {s.mention}</p>}
+                  <h3 class="headline"><Headline title={s.title} highlight={s.highlight} /></h3>
+                  <p class="byline">By {s.author}</p>
+                  <p class="story">{s.summary}</p>
+                  {s.pull && (
+                    <figure class="pull">
+                      <blockquote>“{s.pull}”</blockquote>
+                      <figcaption>{s.pullBy}</figcaption>
+                    </figure>
+                  )}
+                  {!s.pull && !s.credit && s.call && (
+                    <p class="credit call"><b>The call I made.</b> {s.call}</p>
+                  )}
+                  {s.credit && (
+                    <p class="credit">
+                      <b>My part.</b> {s.credit.text}{' '}
+                      <a href={s.credit.url} target="_blank" rel="noopener">{s.credit.linkText} ↗</a>
+                    </p>
+                  )}
+                </div>
+
+                <div class="side">
+                  <div class="halftone">
+                    <Image src={s.image} alt={s.imageAlt} width={560} loading="lazy" style={`object-position:${s.focus ?? '50% 50%'}`} />
+                  </div>
+                  <p class="figure">
+                    <b>{s.stat.value.replace(/\*$/, '')}{s.stat.value.endsWith('*') && <sup>*</sup>}</b>
+                    <span>{s.stat.label}</span>
+                  </p>
+                  <p class="figure-note">
+                    From my case study, not the article.{s.stat.value.endsWith('*') && ' *Directional.'}
+                  </p>
+                </div>
+              </div>
+
+              <footer class="links">
+                <a href={s.url} target="_blank" rel="noopener" data-press-article={s.outlet}>Read the article ↗</a>
+                <a href={`/work/${s.slug}/`}>See the case study →</a>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .press-tab, .paper { --ink: var(--ink-d); }
+  :global([data-theme='light']) .press-tab,
+  :global([data-theme='light']) .paper { --ink: var(--ink-l); }
+  .on-light { display: none; }
+  :global([data-theme='light']) .on-light { display: block; }
+  :global([data-theme='light']) .on-dark { display: none; }
+
+  .press-desk {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  /* ---- Publishers ---- */
+  .press-rail { position: relative; display: flex; flex-direction: column; }
+  .press-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.4rem 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-3);
+    font: 600 1rem/1.2 var(--font-display);
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s, box-shadow 0.25s, padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .press-tab:hover,
+  .press-tab[aria-selected='true'] { color: var(--ink); }
+  .press-tab[aria-selected='true'] {
+    padding-left: 0.8rem;
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+  .tab-icon { width: 20px; height: 20px; flex: none; fill: currentColor; }
+  .tab-logo { height: 22px; width: auto; max-width: 160px; filter: grayscale(1); opacity: 0.6; transition: filter 0.25s, opacity 0.25s; }
+  .press-tab:hover .tab-logo,
+  .press-tab[aria-selected='true'] .tab-logo { filter: none; opacity: 1; }
+  .tab-star { margin-left: auto; font-size: 0.8rem; }
+
+  /* ---- The paper ---- */
+  .press-stack { display: grid; }
+  .paper {
+    background: var(--paper);
+    color: var(--paper-ink);
+    padding: clamp(1.1rem, 2.6vw, 2.2rem);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  /* No script: every story is listed. */
+  .paper + .paper { margin-top: 1.5rem; }
+  :global(.js) .press-stack .paper {
+    grid-area: 1 / 1;
+    margin-top: 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px) rotate(0.4deg);
+    transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+  }
+  :global(.js) .press-stack .paper.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.3s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+  }
+
+  .masthead { text-align: center; }
+  .mast-name {
+    font: 700 clamp(1.5rem, 1.1rem + 2vw, 2.5rem)/1.1 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    padding-bottom: 0.8rem;
+  }
+  .mast-name img { height: 40px; width: auto; margin: 0 auto; }
+  .mast-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 3px double var(--paper-ink);
+    border-bottom: 1px solid var(--paper-ink);
+    padding: 0.4rem 0;
+    font-size: var(--text-xs);
+    color: var(--paper-ink-2);
+  }
+
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(1.2rem, 2.6vw, 2rem);
+    padding: clamp(1.1rem, 2.4vw, 1.8rem) 0;
+    flex: 1;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--paper-rule);
+    padding-left: clamp(1.2rem, 2.6vw, 2rem);
+  }
+  .stamp {
+    display: inline-block;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.9rem;
+    font: 600 var(--text-xs)/1.4 var(--font-display);
+    transform: rotate(-1.5deg);
+  }
+  .headline {
+    font: 400 clamp(1.8rem, 1.2rem + 2.3vw, 3.1rem)/1.06 var(--font-serif);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  .headline :global(.hl) {
+    color: inherit;
+    background: linear-gradient(color-mix(in srgb, var(--brand) var(--paper-mark), var(--paper)) 0 0) 0 88% / 100% 62% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.06em;
+  }
+  .byline {
+    margin: 0.9rem 0 0.8rem;
+    font-size: var(--text-xs);
+    color: var(--paper-ink-2);
+  }
+  .story {
+    font: 400 1.2rem/1.45 var(--font-serif);
+    max-width: 46ch;
+  }
+  .pull { margin-top: 1.2rem; border-top: 1px solid var(--paper-rule); padding-top: 0.9rem; }
+  .pull blockquote { font: italic 400 clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem)/1.2 var(--font-serif); color: var(--ink); }
+  .pull figcaption { margin-top: 0.35rem; font-size: var(--text-xs); color: var(--paper-ink-2); }
+  .credit { margin-top: 1rem; font-size: var(--text-sm); line-height: 1.6; color: var(--paper-ink-2); max-width: 54ch; }
+  .call { margin-top: 1.2rem; border-top: 1px solid var(--paper-rule); padding-top: 1rem; }
+  .credit b { color: var(--paper-ink); }
+
+  /* Newsprint photo: greyscale under a fine dot screen. */
+  .halftone {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 190px;
+    overflow: hidden;
+    background: var(--paper-plate);
+  }
+  .halftone :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15) brightness(1.08);
+    mix-blend-mode: multiply;
+  }
+  .halftone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(20, 17, 12, 0.5) 0.7px, transparent 1.1px) 0 0 / 3px 3px;
+    mix-blend-mode: overlay;
+  }
+  .figure { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+  .figure b { font: 600 clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)/1 var(--font-display); letter-spacing: -0.04em; }
+  .figure sup { font-size: 0.45em; font-weight: 400; vertical-align: super; line-height: 0; }
+  .figure span { font-size: var(--text-sm); line-height: 1.4; }
+  .figure-note { margin-top: 0.5rem; font-size: var(--text-xs); line-height: 1.45; color: var(--paper-ink-2); }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    border-top: 1px solid var(--paper-ink);
+    padding-top: 0.5rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font: 600 var(--text-sm)/1.2 var(--font-display);
+    text-decoration-color: var(--ink);
+    text-underline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .is-open .headline :global(.hl) { animation: mark 0.5s 0.28s cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+    @keyframes mark { from { background-size: 0 62%; } }
+  }
+
+  @media (max-width: 860px) {
+    .press-desk { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .press-rail {
+      flex-direction: row;
+      gap: 1.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2.5rem), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 2.5rem), transparent);
+    }
+    .press-rail::-webkit-scrollbar { display: none; }
+    .press-tab { flex: none; border-bottom: 0; white-space: nowrap; }
+    .press-tab[aria-selected='true'] { padding-left: 0; box-shadow: inset 0 -2px 0 var(--ink); }
+    .tab-star { margin-left: 0; }
+  }
+  @media (max-width: 620px) {
+    .sheet { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .side {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--paper-rule);
+      padding-top: 1.1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 1rem;
+    }
+    .halftone { grid-row: 1 / 3; min-height: 150px; }
+    .figure { margin-top: 0; }
+  }
+</style>
+
+<script>
+  // Accessible tabs. Hover previews on devices with a mouse; tap, click and
+  // arrow keys work everywhere. The story stays put when the pointer leaves.
+  const desk = document.querySelector<HTMLElement>('[data-press]');
+  if (desk) {
+    const rail = desk.querySelector<HTMLElement>('.press-rail')!;
+    const tabs = [...desk.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const papers = [...desk.querySelectorAll<HTMLElement>('.paper')];
+    const seen = new Set<number>([0]);
+    papers.forEach((p) => p.setAttribute('role', 'tabpanel'));
+
+    const orient = matchMedia('(max-width: 860px)');
+    const setOrientation = () => rail.setAttribute('aria-orientation', orient.matches ? 'horizontal' : 'vertical');
+    setOrientation();
+    orient.addEventListener('change', setOrientation);
+
+    const open = (i: number) => {
+      if (tabs[i].getAttribute('aria-selected') === 'true') return;
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+        papers[n].classList.toggle('is-open', n === i);
+      });
+      if (orient.matches) {
+        const t = tabs[i];
+        rail.scrollTo({ left: t.offsetLeft - (rail.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
+      if (!seen.has(i)) {
+        seen.add(i);
+        window.gtag?.('event', 'press_story_view', { outlet: tabs[i].dataset.outlet });
+      }
+    };
+
+    let timer = 0;
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => open(i));
+      tab.addEventListener('pointerenter', (e) => {
+        // The sideways rail scrolls under the pointer, so hover would cascade there.
+        if (e.pointerType !== 'mouse' || orient.matches) return;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => open(i), 90);
+      });
+      tab.addEventListener('pointerleave', () => clearTimeout(timer));
+    });
+    rail.addEventListener('keydown', (e) => {
+      const at = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (at < 0) return;
+      const last = tabs.length - 1;
+      const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: last }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = to < 0 ? last : to > last ? 0 : to;
+      open(next);
+      tabs[next].focus({ preventScroll: orient.matches });
+    });
+  }
+</script>
