@@ -24,6 +24,12 @@ export function initAnalytics() {
         return;
       }
 
+      const press = (a as HTMLElement).dataset.pressArticle;
+      if (press) {
+        track('press_article_click', { outlet: press, page_path: location.pathname });
+        return;
+      }
+
       // key events
       if (href.includes('calendly.com')) {
         track('book_call', { page_path: location.pathname });
@@ -35,15 +41,13 @@ export function initAnalytics() {
         track('social_click', { platform: 'linkedin' });
       } else if (href.includes('x.com') || href.includes('twitter.com')) {
         track('social_click', { platform: 'x' });
-      } else if (a.closest('.project-card')) {
+      } else if (a.closest('.project-card, .lead, .index')) {
         const m = href.match(/\/work\/([^/]+)\//);
         track('select_work', { item_id: m ? m[1] : href });
       } else if (a.classList.contains('filter-pill')) {
         track('filter_work', { category: (a as HTMLElement).dataset.filter ?? '' });
       } else if (a.classList.contains('brand-cell')) {
         track('select_brand', { brand: a.getAttribute('title') ?? '' });
-      } else if (a.classList.contains('now-building')) {
-        track('select_now_building', { page_path: location.pathname });
       }
     },
     true

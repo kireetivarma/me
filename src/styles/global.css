@@ -2,6 +2,20 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+
+/* Cross-page morph: a project's image grows into its case-study hero.
+   Browsers without support simply navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
 
 *,
 *::before,
@@ -16,6 +30,8 @@ html {
 }
 
 body {
+  /* Accent colour shifted toward the text colour, so small labels stay readable in both themes. */
+  --accent-text: color-mix(in srgb, var(--accent) 68%, var(--text-1));
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.7;
@@ -78,13 +94,12 @@ svg {
   padding: calc(var(--space-section) / 2) 0;
 }
 
-/* Mono section label, e.g. "// work" */
+/* Small neutral label. Use it only where there is no heading. */
 .section-label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
+  letter-spacing: 0.08em;
+  color: var(--text-3);
   margin-bottom: 0.9rem;
 }
 
@@ -118,7 +133,7 @@ svg {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: var(--red);
+  background: var(--red-fill);
   color: #fff;
 }
 .btn-primary:hover {
@@ -126,6 +141,7 @@ svg {
   box-shadow: 0 8px 24px rgba(245, 5, 20, 0.35);
 }
 .btn-outline {
+  background: transparent;
   border-color: var(--border-hover);
   color: var(--text-1);
 }
@@ -265,4 +281,14 @@ svg {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Read by screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

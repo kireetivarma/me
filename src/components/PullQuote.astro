@@ -1,0 +1,17 @@
+---
+import { testimonials } from '../data/testimonials';
+interface Props { author: string }
+const t = testimonials.find((x) => x.author === Astro.props.author)!;
+---
+
+<figure class="pq reveal">
+  <blockquote>“{t.short}”</blockquote>
+  <figcaption><b>{t.author}</b> {t.role}. {t.relation}.</figcaption>
+</figure>
+
+<style>
+  .pq { max-width: 860px; margin: 0 auto; text-align: center; }
+  blockquote { font: 400 clamp(1.9rem, 1.2rem + 2.9vw, 3.5rem)/1.12 var(--font-serif); letter-spacing: -0.015em; text-wrap: balance; }
+  figcaption { margin-top: 1.4rem; font-size: var(--text-sm); color: var(--text-2); }
+  figcaption b { color: var(--text-1); font-weight: 600; margin-right: 0.3rem; }
+</style>

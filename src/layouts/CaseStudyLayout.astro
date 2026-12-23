@@ -5,6 +5,7 @@ import MetricsBand from '../components/MetricsBand.astro';
 import SkillTags from '../components/SkillTags.astro';
 import Announcements from '../components/Announcements.astro';
 import PostCard from '../components/PostCard.astro';
+import CoverageList from '../components/CoverageList.astro';
 import ImageCarousel from '../components/ImageCarousel.astro';
 import { resolveArt } from '../components/art/index';
 import { testimonialsFor } from '../data/testimonials';
@@ -31,6 +32,7 @@ const {
   metrics,
   art,
   heroVideo,
+  heroPoster,
   gallery,
   accent,
   externalUrl,
@@ -39,6 +41,8 @@ const {
   announcements,
 } = entry.data;
 const Art = resolveArt(art);
+// Shared with the project's card so the image morphs into the hero.
+const morph = `view-transition-name:work-${entry.id}`;
 const hasGallery = gallery.length > 0;
 // A self-hosted hero video wins the hero slot; the intro goes full-width above it.
 const heroIsMedia = !!heroVideo || hasGallery;
@@ -99,7 +103,7 @@ const jsonLd = {
           </div>
           {
             !heroIsMedia && (
-              <div class="cs-hero-art reveal">
+              <div class="cs-hero-art" style={morph}>
                 <Art size="hero" />
               </div>
             )
@@ -107,15 +111,16 @@ const jsonLd = {
         </div>
         {
           heroVideo && (
-            <div class="cs-video-hero reveal">
+            <div class="cs-video-hero" style={morph}>
               <video
                 id="cs-hero-video"
                 src={heroVideo}
-                autoplay
+                poster={heroPoster}
+                data-inview-video
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="none"
                 aria-label={`${title} promo video`}
               />
               <button type="button" class="cs-video-audio" id="cs-video-audio" aria-pressed="false" aria-label="Unmute video">
@@ -128,7 +133,7 @@ const jsonLd = {
         }
         {
           !heroVideo && hasGallery && (
-            <div class="cs-gallery-hero reveal">
+            <div class="cs-gallery-hero" style={morph}>
               <ImageCarousel images={gallery} />
             </div>
           )
@@ -149,16 +154,8 @@ const jsonLd = {
       {
         coverage.length > 0 && (
           <aside class="cs-coverage" id="coverage">
-            <p class="section-label">// coverage</p>
-            <ul class="coverage-list">
-              {coverage.map((c) => (
-                <li>
-                  <a href={c.url} target="_blank" rel="noopener">
-                    <b>{c.outlet}</b> · {c.title} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h2 class="cs-coverage-title">In the press</h2>
+            <CoverageList items={coverage} />
           </aside>
         )
       }
@@ -181,7 +178,7 @@ const jsonLd = {
       {
         related.length > 0 && (
           <aside class="cs-related">
-            <p class="section-label">// deep dives</p>
+            <p class="section-label">Deep dives</p>
             <h2 class="section-title">Read the full story</h2>
             <div class="related-grid stagger">
               {related.map((p) => <PostCard post={p} />)}
@@ -340,7 +337,7 @@ const jsonLd = {
     vertical-align: 1px;
   }
   .team-label-led {
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   }
   .cs-hero-art {
@@ -358,26 +355,9 @@ const jsonLd = {
     max-width: 70ch;
     scroll-margin-top: 80px;
   }
-  .coverage-list {
-    list-style: none;
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 0.4rem;
-  }
-  .coverage-list a {
-    font-size: var(--text-sm);
-    color: var(--text-2);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1px;
-  }
-  .coverage-list a:hover {
-    color: var(--text-1);
-    border-color: var(--accent);
-  }
-  .coverage-list b {
-    color: var(--text-1);
-    font-weight: 600;
+  .cs-coverage-title {
+    font-size: var(--text-xl);
+    margin-bottom: 1rem;
   }
   .cs-quotes {
     margin-top: 3.5rem;
@@ -392,10 +372,11 @@ const jsonLd = {
     padding: 1.4rem 1.6rem;
   }
   .cs-quote blockquote {
-    font-size: var(--text-base);
-    font-style: italic;
-    color: var(--text-2);
-    margin-bottom: 0.8rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--text-1);
+    margin-bottom: 0.9rem;
   }
   .cs-quote figcaption {
     font-size: var(--text-sm);
@@ -413,7 +394,7 @@ const jsonLd = {
   }
   .related-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
   }
   .cs-cta {

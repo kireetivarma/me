@@ -24,7 +24,6 @@ const cells = profile.brands.map((b) => {
 
 <section class="section">
   <div class="container">
-    <p class="section-label reveal">// collaborated with</p>
     <h2 class="section-title reveal">Global brands &amp; teams</h2>
     <p class="section-sub reveal">
       Partners and platforms I shipped with, many onboarded through the Shelf, AOD and Live Alerts partner program I built at OnePlus.
@@ -55,24 +54,29 @@ const cells = profile.brands.map((b) => {
 <style>
   .brand-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    /* 18 brands: 6 x 3 on desktop, 3 x 6 on small screens. Keep the count a multiple of 6. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
   }
+  @media (min-width: 820px) {
+    .brand-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
   .brand-cell {
     --brand: var(--text-1);
     background: var(--bg);
-    padding: 1.7rem 1rem;
+    padding: 1.7rem 0.6rem;
     display: grid;
     place-items: center;
     min-height: 86px;
     text-decoration: none;
     transition: background 0.3s;
   }
-  .brand-cell:hover {
+  .brand-cell:hover,
+  .brand-cell:focus-visible {
     background: var(--bg-card-hover);
   }
   .brand-logo {
@@ -83,7 +87,8 @@ const cells = profile.brands.map((b) => {
     fill: var(--text-3);
     transition: fill 0.3s;
   }
-  .brand-cell:hover .brand-logo path {
+  .brand-cell:hover .brand-logo path,
+  .brand-cell:focus-visible .brand-logo path {
     fill: var(--brand);
   }
   .brand-name {
@@ -95,7 +100,8 @@ const cells = profile.brands.map((b) => {
     transition: color 0.3s;
     text-align: center;
   }
-  .brand-cell:hover .brand-name {
+  .brand-cell:hover .brand-name,
+  .brand-cell:focus-visible .brand-name {
     color: var(--brand);
   }
 </style>

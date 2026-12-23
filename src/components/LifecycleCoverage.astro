@@ -45,7 +45,6 @@ const stateWord = (s?: string) =>
 
 <section class="section lc-section">
   <div class="container">
-    <p class="section-label reveal">// full-stack product</p>
     <h2 class="section-title reveal">Full Stack Product</h2>
     <p class="section-sub reveal">
       From ideation to launch and ops, full product ownership across 20+ products and a decade of shipping. Tap any project to see the proof.
@@ -115,6 +114,8 @@ const stateWord = (s?: string) =>
         }
       </div>
     </div>
+
+    <button type="button" class="btn btn-outline lc-more" id="lc-more">Show all {rows.length} projects</button>
 
     <!-- Legend -->
     <div class="lc-legend reveal">
@@ -209,6 +210,10 @@ const stateWord = (s?: string) =>
     grid-template-columns: var(--name-w) 1fr auto;
     align-items: center;
   }
+
+  .lc-more { display: none; margin-top: 1.4rem; }
+  :global(.js) .lc-more:not([hidden]) { display: inline-flex; }
+  :global(.js) .lc-grid:not(.is-open) .lc-item:nth-child(n + 6) { display: none; }
 
   .lc-item {
     border-bottom: 1px solid var(--border);
@@ -415,6 +420,15 @@ const stateWord = (s?: string) =>
       headWrap.scrollLeft = bodyWrap.scrollLeft;
     });
   }
+
+  // Five projects by default; the rest on request.
+  const more = document.getElementById('lc-more') as HTMLButtonElement | null;
+  more?.addEventListener('click', () => {
+    const grid = document.querySelector('.lc-grid');
+    grid?.classList.add('is-open');
+    more.hidden = true;
+    grid?.querySelector<HTMLElement>('.lc-item:nth-child(6) .lc-row')?.focus();
+  });
 
   // Expand/collapse rows.
   document.querySelectorAll<HTMLButtonElement>('.lc-row').forEach((row) => {

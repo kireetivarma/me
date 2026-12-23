@@ -1,0 +1,86 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { press } from '../data/press';
+import Headline from './Headline.astro';
+
+/** Compact newspaper clippings for a case study. */
+interface Props {
+  items: CollectionEntry<'work'>['data']['coverage'];
+}
+const { items } = Astro.props;
+const brandOf = (outlet: string) => press.find((p) => p.outlet === outlet);
+const date = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul class="clips">
+  {
+    items.map((c) => {
+      const b = brandOf(c.outlet);
+      return (
+        <li>
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener"
+            class="clip"
+            data-press-article={c.outlet}
+            style={b ? `--brand:${b.color};--ink-l:${b.ink};--ink-d:${b.inkDark}` : undefined}
+          >
+            <span class="clip-top">
+              <b>{c.outlet}</b>
+              {c.date && <time datetime={c.date.toISOString().slice(0, 10)}>{date(c.date)}</time>}
+            </span>
+            <span class="clip-title"><Headline title={c.title} highlight={c.highlight} /></span>
+            {c.quoted && <span class="clip-note">Special mention: Kireeti quoted</span>}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .clips {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 0.8rem;
+  }
+  .clip {
+    --brand: var(--paper-ink-2);
+    --ink-l: var(--paper-ink);
+    --ink-d: var(--paper-ink);
+    --ink: var(--ink-d);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1rem 1.1rem 1.2rem;
+    background: var(--paper);
+    color: var(--paper-ink);
+    text-decoration: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :global([data-theme='light']) .clip { --ink: var(--ink-l); }
+  .clip:hover { transform: translateY(-3px); }
+  .clip-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--paper-rule);
+    padding-bottom: 0.5rem;
+    font-size: var(--text-xs);
+    color: var(--paper-ink-2);
+  }
+  .clip-top b { font: 700 var(--text-sm)/1.2 var(--font-display); color: var(--ink); }
+  .clip-top time { white-space: nowrap; }
+  .clip-title { font: 400 1.3rem/1.2 var(--font-serif); text-wrap: pretty; }
+  .clip-title :global(.hl) {
+    color: inherit;
+    background: linear-gradient(color-mix(in srgb, var(--brand) var(--paper-mark), var(--paper)) 0 0) 0 88% / 100% 60% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .clip-note { margin-top: auto; font-size: var(--text-xs); color: var(--ink); }
+</style>

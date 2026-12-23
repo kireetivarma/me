@@ -3,6 +3,7 @@
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import * as cheerio from 'cheerio';
 
 const dist = new URL('../dist', import.meta.url).pathname;
 const errors = [];
@@ -31,6 +32,19 @@ const workSrc = new URL('../src/content/work', import.meta.url).pathname;
 for (const f of readdirSync(workSrc).filter((f) => f.endsWith('.mdx'))) {
   const slug = f.replace(/\.mdx$/, '');
   if (!existsSync(join(dist, 'work', slug, 'index.html'))) errors.push(`missing dist/work/${slug}/index.html`);
+}
+
+// Every story on the press front page needs a headline, a date and a link to the original.
+if (existsSync(join(dist, 'index.html'))) {
+  const $ = cheerio.load(readFileSync(join(dist, 'index.html'), 'utf8'));
+  const stories = $('[data-press-story]');
+  if (!stories.length) errors.push('press front page has no stories');
+  stories.each((_, el) => {
+    const id = $(el).attr('data-press-story');
+    if (!$(el).find('h3').text().trim()) errors.push(`press story ${id}: missing headline`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test($(el).attr('data-date') ?? '')) errors.push(`press story ${id}: missing date`);
+    if (!/^https:\/\//.test($(el).find('[data-press-article]').attr('href') ?? '')) errors.push(`press story ${id}: missing article link`);
+  });
 }
 
 if (errors.length) {

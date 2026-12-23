@@ -9,18 +9,17 @@ const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Pow
 <BaseLayout title="About · Kireeti Varma" description="Product leader who has owned the full lifecycle, from discovery to ops, across 18+ products and 200M+ OnePlus & OPPO users. Three roles at OnePlus, partnerships with Spotify, Snapchat, Zomato and Grab, and AI-native products built today from Calgary.">
   <section class="section">
     <div class="container about">
-      <p class="section-label reveal">// about</p>
       <h1 class="section-title reveal">Pixels first.<br />Then platforms. Now intelligence.</h1>
 
       <div class="about-grid">
         <div class="prose about-prose reveal">
           <p>
-            I'm Kireeti, a product leader with <strong>12+ years building software</strong> and 7+ years in product
+            I'm Kireeti Varma Dendukuri, a product leader with <strong>12+ years building software</strong> and 7+ years in product
             management. I started as a designer, learned to build, and grew into owning products used by hundreds of
             millions of people.
           </p>
           <p>
-            At <strong>OnePlus</strong> I grew across three roles in six years. As <strong>Product Manager, Global
+            At <strong>OnePlus</strong> I grew across three roles over two stints, 2019–2023 and 2024–2025. As <strong>Product Manager, Global
             Apps</strong>, I shipped core OxygenOS apps (Shelf, Scout, Nearby Charging Stations, Notes), working
             closely with Android AOSP and Google. As <strong>Senior PM, Partnerships &amp; New Initiatives</strong>,
             I owned next-OS research and authored the partnership strategy that opened Shelf to third-party developers,
@@ -31,9 +30,11 @@ const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Pow
             <strong>Employee of the Year 2021</strong>.
           </p>
           <p>
-            Before OnePlus, I founded a product design agency (clients across fintech and health: Cabdost, Dvara
-            Money, Leucine and Station91) and co-founded <strong>Imux</strong>, a seed-funded
-            natural-language-interface-to-databases SaaS.
+            Before OnePlus, I founded <strong>Coalition House Private Limited</strong>, a product and design firm. We
+            consulted for clients including Cabdost, Leucine and Incola, and built three products of our own that I
+            co-founded: <a href="/work/tymline/">Tymline</a>, a social blogging app for timelines;
+            <a href="/work/imux/">Imux</a>, a seed-funded natural-language interface to databases; and
+            <a href="/work/station91/">Station91</a>, bite-sized learning for founders.
           </p>
           <p>
             Today I build AI-native products end-to-end: <a href="/work/product-f/">Product f ()</a>, an AI operating
@@ -47,7 +48,7 @@ const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Pow
         <aside class="about-side reveal">
           <a href="/files/Kireeti-Varma-Resume.pdf" download class="btn btn-primary resume-btn">Download resume ↓</a>
           <div class="side-block">
-            <h2 class="side-title art-mono">// highlights</h2>
+            <h2 class="side-title ">Highlights</h2>
             <ul class="side-list">
               <li>200M+ OnePlus &amp; OPPO users reached across 50+ countries</li>
               <li>OnePlus Employee of the Year 2021</li>
@@ -60,13 +61,13 @@ const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Pow
             </ul>
           </div>
           <div class="side-block">
-            <h2 class="side-title art-mono">// toolkit</h2>
+            <h2 class="side-title ">Toolkit</h2>
             <div class="side-tags">
               {tools.map((t) => <span class="tag">{t}</span>)}
             </div>
           </div>
           <div class="side-block">
-            <h2 class="side-title art-mono">// elsewhere</h2>
+            <h2 class="side-title ">Elsewhere</h2>
             <ul class="side-list links">
               <li><a href={profile.social.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
               <li><a href={profile.social.x} target="_blank" rel="noopener">X / Twitter ↗</a></li>
@@ -107,7 +108,7 @@ const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Pow
     font-size: var(--text-xs);
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--red);
+    color: var(--text-2);
     margin-bottom: 0.9rem;
   }
   .side-list {
