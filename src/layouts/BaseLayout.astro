@@ -5,6 +5,7 @@ import Seo from '../components/Seo.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import StoryMode from '../components/StoryMode.astro';
 
 interface Props {
   title: string;
@@ -16,9 +17,11 @@ interface Props {
   publishedTime?: Date;
   jsonLd?: Record<string, unknown>;
   accent?: string;
+  /** Turns on Story mode for this page: 'home', 'about' or a case-study id. */
+  story?: string;
 }
 
-const { accent, ...seo } = Astro.props;
+const { accent, story, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -38,6 +41,18 @@ const { accent, ...seo } = Astro.props;
           document.documentElement.dataset.theme = 'light';
       })();
     </script>
+    {story && (
+      <script is:inline>
+        // Story is the default view. Read is remembered, and a link to a section always opens the page itself.
+        (function () {
+          var m = null;
+          try { m = localStorage.getItem('kv-mode'); } catch (e) {}
+          document.documentElement.dataset.view = m === 'read' || location.hash.length > 1 ? 'read' : 'story';
+          // If the story can't start, show the page.
+          setTimeout(function () { if (!window.__storyReady) document.documentElement.dataset.view = 'read'; }, 6000);
+        })();
+      </script>
+    )}
     <Seo {...seo} />
     {accent && <style set:html={`:root{--accent:${accent}}`}></style>}
 
@@ -56,11 +71,14 @@ const { accent, ...seo } = Astro.props;
     </script>
   </head>
   <body>
-    <Nav />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer />
+    {story && <StoryMode id={story} />}
+    <div id="page">
+      <Nav />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
     <ConsentBanner />
 
     <script>

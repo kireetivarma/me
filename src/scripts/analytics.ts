@@ -14,7 +14,8 @@ export function initAnalytics() {
   document.addEventListener(
     'click',
     (e) => {
-      const a = (e.target as Element).closest('a');
+      // composedPath reaches links inside the Story layer's shadow root as well.
+      const a = (e.composedPath()[0] as Element).closest?.('a');
       if (!a) return;
       const href = a.getAttribute('href') ?? '';
 
