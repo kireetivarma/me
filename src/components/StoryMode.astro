@@ -44,6 +44,7 @@ const data = JSON.stringify({ id, press, calendly: profile.social.calendly, emai
   html[data-view] #story { display: block; }
   html[data-view='read'] .boot { display: none; }
   html[data-view='story'] { background: #050608; }
+  html[data-view='story'][data-theme='light'] { background: #f6f7f9; }
   /* The page waits just below the screen, then slides up at the end of the story. */
   html[data-view='story'] #page {
     position: fixed;
@@ -63,9 +64,14 @@ const data = JSON.stringify({ id, press, calendly: profile.social.calendly, emai
     font: 600 clamp(29px, 4.5vw, 60px) / 1.03 var(--font-display);
     letter-spacing: -0.035em;
   }
+  html[data-theme='light'] .boot { background: #f6f7f9; color: #0f131a; }
   .boot b { display: block; font-size: clamp(62px, min(15vw + 34px, 12svh), 218px); line-height: 0.86; letter-spacing: -0.075em; margin: 0 0 0.09em -0.05em; font-weight: 600; }
   @media (min-width: 860px) and (min-aspect-ratio: 11/10) {
     .boot { padding-top: 24svh; padding-inline: max(5vw, calc(50vw - 620px)) 52vw; }
   }
   html[data-view='read'] #consent-banner { bottom: 5.2rem; }
+  /* Room for the View / Read switch, so it never covers the footer links. */
+  html[data-view='read'] footer { padding-bottom: 6.5rem; }
+  /* In View it sits beside the next arrow, never over it. */
+  @media (max-width: 859px) { html[data-view='story'] #consent-banner { left: 14px; right: 84px; bottom: 14px; transform: none; max-width: 430px; } }
 </style>

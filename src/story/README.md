@@ -14,6 +14,26 @@
 | `../pages/story/map.json.ts` | Map data, built from `world-map.json` and `cities.ts`. |
 | `/public/story` | Phone and laptop screens, and brand logos. |
 
+## Theme
+
+View follows `html[data-theme]`, the same setting as the page: the system's theme unless the visitor picks one (Theme row in the kv menu, or the toggle on the page). Project colours stay the same in both. Near-black and very pale screens are flipped by `tone()` in `app.js`; map colours are in `INKS`.
+
+## Analytics
+
+Events go to the site's Google Analytics property and follow the same consent choice. In Europe (by time zone) analytics doesn't load at all until the visitor says OK, so `window.gtag` is missing until then. Never send what someone types.
+
+| Event | Parameters | Sent when |
+| --- | --- | --- |
+| `view_section` | `section`, `position`, `moved_by` | A screen has been in view for about a second, once per visit to the page |
+| `view_finish` | `sections_seen`, `seconds` | The chat at the end is reached |
+| `view_exit` | `last_section`, `sections_seen`, `seconds` | The visitor leaves the page |
+| `view_mode` | `mode` | View or Read is picked |
+| `select_work` | `item_id`, `source` | A project is opened from a screen, the menu or the chat |
+| `press_story_view`, `press_article_click` | `outlet` | A publisher or article is opened |
+| `chat_start`, `chat_finish`, `chat_copy` | `how`, `choice`, `gave_name` | The chat is used |
+| `menu_open`, `theme_change` | `theme` | The menu or theme is used |
+| `book_call`, `email_click` | `source` | Sent by `scripts/analytics.ts` for every page |
+
 ## Rules
 
 - A new case study needs an entry in `stories.js` (`S`, `ORDER`, `LG`). The build stops with a clear error if it is missing.
