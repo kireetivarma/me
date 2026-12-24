@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageAlt } from '../../share/cards.js';
 import PostGrid from '../../components/PostGrid.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -8,7 +9,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 );
 ---
 
-<BaseLayout title="Posts · Kireeti Varma" description="Writing on product, design, partnerships and building: case-study deep dives from OnePlus, founding stories, and reviews.">
+<BaseLayout ogTitle="Writing by Kireeti Varma" ogDescription="A decade of notes on product, design and partnerships: OnePlus deep dives, founding stories and a few hypotheticals." ogImage="/share/posts.jpg" ogImageAlt={pageAlt('posts')} title="Posts · Kireeti Varma" description="Writing on product, design, partnerships and building: case-study deep dives from OnePlus, founding stories, and reviews.">
   <section class="section">
     <div class="container">
       <h1 class="section-title reveal">Writing</h1>

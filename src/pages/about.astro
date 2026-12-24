@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageAlt } from '../share/cards.js';
 import ContactSection from '../components/ContactSection.astro';
 import { profile } from '../data/profile';
 
 const tools = ['Figma', 'Sketch', 'Miro', 'Claude & LLM tooling', 'Bubble', 'Power BI', 'Google Analytics', 'UserTesting', 'Asana', 'Trello'];
 ---
 
-<BaseLayout story="about" title="About · Kireeti Varma" description="Product leader who has owned the full lifecycle, from discovery to ops, across 18+ products and 200M+ OnePlus & OPPO users. Three roles at OnePlus, partnerships with Spotify, Snapchat, Zomato and Grab, and AI-native products built today from Calgary.">
+<BaseLayout story="about" ogTitle="About Kireeti Varma, product leader" ogDescription="12+ years building software. Three roles at OnePlus, products for 200M+ people, and partnerships with Spotify, Snapchat, Zomato and Grab. Now building with AI from Calgary." ogImage="/share/about.jpg" ogImageAlt={pageAlt('about')} title="About · Kireeti Varma" description="Product leader who has owned the full lifecycle, from discovery to ops, across 18+ products and 200M+ OnePlus & OPPO users. Three roles at OnePlus, partnerships with Spotify, Snapchat, Zomato and Grab, and AI-native products built today from Calgary.">
   <section class="section">
     <div class="container about">
       <h1 class="section-title reveal">Pixels first.<br />Then platforms. Now intelligence.</h1>

@@ -1,13 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageAlt } from '../../share/cards.js';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import SkillsOverview from '../../components/SkillsOverview.astro';
 
 const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Work · Kireeti Varma" description="20+ shipped products across consumer OS, AI, fintech and design, each documented from discovery through ops. OnePlus Shelf, Scout, AOD, Product f (), Labh, Petfolk and more.">
+<BaseLayout ogTitle="Work by Kireeti Varma: 20+ shipped products" ogDescription="OnePlus Shelf, Scout, Always-on Display, Product f(), Labh and more. Each with the problem, the bet and the numbers it moved." ogImage="/share/work.jpg" ogImageAlt={pageAlt('work')} title="Work · Kireeti Varma" description="20+ shipped products across consumer OS, AI, fintech and design, each documented from discovery through ops. OnePlus Shelf, Scout, AOD, Product f (), Labh, Petfolk and more.">
   <section class="section">
     <div class="container">
       <h1 class="section-title reveal">Case studies</h1>
