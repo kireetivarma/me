@@ -1,10 +1,11 @@
 /**
  * Story copy for every page. Figures come from the case studies in src/content/work;
  * an asterisk marks the directional ones, as on the pages themselves.
+ * `os` is the OxygenOS release a OnePlus feature shipped with, and the year.
  */
 const PHONE=(...v)=>({dev:'phone',v}),LAP=(...v)=>({dev:'lap',v}),FREE=(...v)=>({dev:'none',v});
 const S={
-'oneplus-shelf':{name:'OnePlus Shelf',time:490,thumb:'shelf-c',bg:'#56628f',ask:'One gesture change emptied it. What brought people back?',res:['4x*','monthly active users'],cta:'Have a feature people stopped opening?',
+'oneplus-shelf':{name:'OnePlus Shelf',os:'OxygenOS 12 and 15 · 2021, 2024',time:490,thumb:'shelf-c',bg:'#56628f',ask:'One gesture change emptied it. What brought people back?',res:['4x*','monthly active users'],cta:'Have a feature people stopped opening?',
  home:{h:'One swipe, everything you need.',p:'The old Shelf was one long list people avoided. I rebuilt it around cards you can resize, then opened those cards to partners.',link:'Why did people stop opening it?',s:PHONE('eras')},
  ch:[
  {n:'The problem',bg:'#0b0d16',h:'One gesture moved. The users left.',p:'Shelf used to be its own home screen page. When it became a swipe-down, usage collapsed to single digits.',fact:'The brief said “improve engagement”. Research said the real problem was access and trust.',s:FREE('dots',1,'Fewer than 1 in 10 people opened Shelf each month')},
@@ -12,14 +13,14 @@ const S={
  {n:'The build',bg:'#56628f',h:'Make it yours.',p:'Hold a card to resize it. Drag to rearrange. Weather, health, notes, storage and earbuds were useful on day one.',fact:'Shelf launched as a key selling point of OxygenOS 12.',s:PHONE('seq',['shelf-old','shelf-a','shelf-b','shelf-c'])},
  {n:'The platform',bg:'#3c4350',h:'Then the partners moved in.',p:'The same card system later carried Spotify, Zomato and Blinkit.',s:PHONE('cards','new')},
  {n:'The impact',bg:'#05070d',h:'About 1 in 3, every month.',p:'4x monthly active users, and OnePlus’ main home for partners. I was named Employee of the Year 2021.',s:FREE('dots',3,'About 1 in 3 OnePlus users, each month*')}]},
-'oneplus-scout':{name:'OnePlus Scout',time:570,thumb:'scout-b',bg:'#dfe5fb',ask:'How do you fix a search people gave up on?',res:['2x*','click-through rate'],cta:'Is your search being ignored?',
+'oneplus-scout':{name:'OnePlus Scout',os:'OxygenOS 12 · 2021',time:570,thumb:'scout-b',bg:'#dfe5fb',ask:'How do you fix a search people gave up on?',res:['2x*','click-through rate'],cta:'Is your search being ignored?',
  home:{h:'One search. The answer, not a list.',p:'Scout searches the phone, shops, maps and streaming at once, and shows you what it found.',link:'How did click-through double?',s:PHONE('seq',['scout-a','scout-b'])},
  ch:[
  {n:'The problem',bg:'#e9ecfa',h:'People searched. Then they gave up.',p:'Click-through was falling. The data showed where people left. Interviews showed why: plain rows gave them nothing to choose by.',s:PHONE('img','scout-a')},
  {n:'The choice',bg:'#f7f8fd',h:'The easy fix was the wrong one.',p:'Better ranking would only have reordered results nobody could judge.',s:FREE('strike',[['Tune the ranking','The problem was presentation, not order.'],['Launch everywhere at once','Languages and typos needed proving first.'],['Show the content itself','Each category needs its own template and partner pipeline.']])},
  {n:'The build',bg:'#dfe5fb',h:'Type “India Gate”. Get rice, a map and a film.',p:'Shopping, maps and streaming results became previews you can judge at a glance.',fact:'Version 2 shipped inside the Launcher on the Play Store, so fixes stopped waiting for phone updates.',s:PHONE('pan','scout-b')},
  {n:'The impact',bg:'#101637',h:'Twice the taps. Fifty countries.',p:'Click-through doubled from version 1 to 2. A single-region feature reached 50+ countries.*',s:FREE('bars',[['Version 1',50,'1x'],['Version 2',100,'2x*']])}]},
-'nearby-charging-stations':{name:'Nearby Charging Stations',time:761,thumb:'ncs',bg:'#eceaf6',ask:'What if your phone told you where to charge?',res:['25+*','airport gates'],cta:'Joining a physical service to a phone?',
+'nearby-charging-stations':{name:'Nearby Charging Stations',os:'OxygenOS · 2020',time:761,thumb:'ncs',bg:'#eceaf6',ask:'What if your phone told you where to charge?',res:['25+*','airport gates'],cta:'Joining a physical service to a phone?',
  home:{h:'At the airport. Battery low. Charger near.',p:'The phone noticed a OnePlus Charging Station before you did, then counted the way to it.',link:'How does a phone find a charger?',s:PHONE('seq',['ncs-note','ncs'])},
  ch:[
  {n:'The problem',bg:'#191626',h:'The charger was right there. Nobody knew.',p:'Map apps don’t show a single machine beside a boarding gate. Travellers walked past.',s:PHONE('img','ncs-note')},
@@ -33,14 +34,14 @@ const S={
  {n:'The build',bg:'#f2b705',h:'Three minutes, start to finish.',p:'In the alpha test, the first driver completed his application without reading English.',s:PHONE('watch',['cab-1','cab-2','cab-3','cab-4','cab-5'])},
  {n:'The office',bg:'#f7ead9',h:'Then I fixed the other side of the desk.',p:'One dashboard replaced the spreadsheets, from identity checks to the final filing.',s:LAP('img','cab-desk')},
  {n:'The impact',bg:'#160f02',h:'From 3,000 to 50,000+.',p:'About ₹1.5 crore recovered for 5,000 drivers in the early months, and 35x business growth.',fact:'I was the product consultant, through my firm Coalition House Private Limited.',s:FREE('bars',[['By hand, per year',6,'3,000'],['On the web app',100,'50,000+']])}]},
-'spotify-on-shelf':{name:'Spotify on Shelf',time:1085,thumb:'shelf-spotify',bg:'#6a3f8f',ask:'What do you show someone who doesn’t use Spotify?',res:['40%*','of monthly users reached'],cta:'Planning a partner integration?',
+'spotify-on-shelf':{name:'Spotify on Shelf',os:'OxygenOS 12 · 2022',time:1085,thumb:'shelf-spotify',bg:'#6a3f8f',ask:'What do you show someone who doesn’t use Spotify?',res:['40%*','of monthly users reached'],cta:'Planning a partner integration?',
  home:{h:'Heading home. Change the song, keep your place.',p:'Playlists and playback, one swipe away.',link:'Why build it for people without Spotify?',s:PHONE('spot')},
  ch:[
  {n:'The problem',bg:'#160d22',h:'Two companies. One card.',p:'Listeners wanted quick playlist switching. Spotify wanted new users. One card had to do both.',s:FREE('float','sp-wide')},
  {n:'The choice',bg:'#241338',h:'The easy version ignored most people.',p:'A login wall would have left a dead card on everyone else’s phone.',s:FREE('strike',[['Only for logged-in listeners','Empty for everyone else, useless for growth.'],['One fixed size','Small cards control. Large cards recommend. People need both.'],['Serve everyone, by state','Your mixes if you have Spotify. Picks and a download if you don’t.']])},
  {n:'The build',bg:'#6a3f8f',h:'Small to control. Wide to discover.',p:'Playback, artwork, playlists and likes, without opening the app.',fact:'The media card kit underneath was made reusable for the next partner.',s:PHONE('spot')},
  {n:'The impact',bg:'#0d0716',h:'Shelf’s most used card at launch.',p:'It reached 40% of monthly users.* XDA quoted me on the launch.',s:FREE('dots',4,'4 in 10 monthly users reached*')}]},
-'food-delivery-aod':{name:'Food Delivery on AOD',time:1170,thumb:'aod-music',bg:'#050608',ask:'How many times do you unlock your phone for one dinner?',res:['60%*','of monthly users at launch'],cta:'Want your product seen without an unlock?',
+'food-delivery-aod':{name:'Food Delivery on AOD',os:'OxygenOS 13 · 2023',time:1170,thumb:'aod-music',bg:'#050608',ask:'How many times do you unlock your phone for one dinner?',res:['60%*','of monthly users at launch'],cta:'Want your product seen without an unlock?',
  home:{h:'Dinner’s coming. The phone stays <em>locked.</em>',p:'India’s first live food tracking on the Always-on Display, with Zomato and Swiggy.',link:'How many unlocks did it save?',s:PHONE('aod')},
  ch:[
  {n:'The problem',bg:'#0a0a0c',h:'One dinner. A dozen unlocks.',p:'People kept waking their phones to ask one question: where is my food?',s:PHONE('unlock')},
@@ -55,7 +56,7 @@ const S={
  {n:'The functions',bg:'#06110f',h:'Ask for the outcome, not a prompt.',p:'Competitor reports, interview synthesis, market briefs. Each one is a function you run.',s:PHONE('img','pf-fn')},
  {n:'The human',bg:'#0c0f14',h:'It suggests. A person decides.',p:'Evidence comes before action, and people sign off at the moments that matter.',s:PHONE('img','pf-ai')},
  {n:'Now',bg:'#020304',h:'In private beta.',p:'50+ signups so far, designed and built solo.',more:['Join early access','https://productf.io'],s:LAP('video')}]},
-'live-alerts-shelf-food-transit-music':{name:'Live Alerts',thumb:'shelf15',bg:'#4b515c',ask:'How do you open a phone to other companies’ apps?',res:['2 phases','cards, then Live Alerts'],cta:'Opening your platform to partners?',
+'live-alerts-shelf-food-transit-music':{name:'Live Alerts',os:'OxygenOS 15 and 16 · 2024–2025',thumb:'shelf15',bg:'#4b515c',ask:'How do you open a phone to other companies’ apps?',res:['2 phases','cards, then Live Alerts'],cta:'Opening your platform to partners?',
  home:{h:'Dinner, a ride, a song. One glance.',p:'OxygenOS 16 opened Live Alerts to food, transit and music partners.',link:'How did partners get in?',s:PHONE('alert')},
  ch:[
  {n:'The problem',bg:'#15181e',h:'The apps people use daily had no place outside their icons.',p:'Ordering food or groceries meant switching apps, again and again.',s:PHONE('img','shelf15')},

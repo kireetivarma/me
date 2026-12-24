@@ -123,3 +123,6 @@ img{display:block;max-width:100%}small{font-size:13px;color:var(--mute);line-hei
 .t2 svg{height:17px;width:auto}
 /* Phones and tablets: the browser's toolbar shrinks over the page. Every screen carries on beneath it: 100lvh is the most the browser admits to, and the rest is the strip behind its floating address bar. */
 :host{--under:0px}@media(hover:none) and (pointer:coarse){:host{--under:calc(100lvh - 100svh + 90px)}}
+/* the OxygenOS release and year, above a OnePlus headline */
+.w .os{margin:0 0 7px;font:600 14px/1.2 'Space Grotesk Variable',SG,sans-serif;letter-spacing:-.01em;color:var(--mute)}@media (min-width:860px) and (min-aspect-ratio:11/10){.w .os{font-size:17px;margin-bottom:14px}}
+@media not all and (min-width:860px) and (min-aspect-ratio:11/10){.scene:has(.os) .phone{top:14px}.scene:has(.os) .tagp{margin-top:14px}}@media(max-width:600px) and (max-height:700px){.w .os{font-size:12.5px;margin-bottom:4px}.scene:has(.os) .phone{top:26px}.scene:has(.os) .tagp{margin-top:26px}}

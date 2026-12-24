@@ -14,6 +14,7 @@ export const profile = {
     linkedin: 'https://linkedin.com/in/kireetivarma',
     x: 'https://x.com/kireetivarma',
     productHunt: 'https://www.producthunt.com/@kireetivarma',
+    oneplus: 'https://community.oneplus.com/user/1099444453414273363',
     productfX: 'https://x.com/ProductfOS',
     productfLinkedin: 'https://www.linkedin.com/company/productf',
     calendly: 'https://calendly.com/kireeti/25',
