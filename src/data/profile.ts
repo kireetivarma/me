@@ -13,6 +13,9 @@ export const profile = {
   social: {
     linkedin: 'https://linkedin.com/in/kireetivarma',
     x: 'https://x.com/kireetivarma',
+    productHunt: 'https://www.producthunt.com/@kireetivarma',
+    productfX: 'https://x.com/ProductfOS',
+    productfLinkedin: 'https://www.linkedin.com/company/productf',
     calendly: 'https://calendly.com/kireeti/25',
   },
   stats: [

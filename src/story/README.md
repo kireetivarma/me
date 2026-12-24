@@ -32,6 +32,7 @@ Events go to the site's Google Analytics property and follow the same consent ch
 | `press_story_view`, `press_article_click` | `outlet` | A publisher or article is opened |
 | `chat_start`, `chat_finish`, `chat_copy` | `how`, `choice`, `gave_name` | The chat is used |
 | `menu_open`, `theme_change` | `theme` | The menu or theme is used |
+| `social_click` | `platform`, `account` | Sent by `scripts/analytics.ts` for X, LinkedIn and Product Hunt links |
 | `book_call`, `email_click` | `source` | Sent by `scripts/analytics.ts` for every page |
 
 ## Rules

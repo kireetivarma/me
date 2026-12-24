@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
+import { POST_TEXT } from '../share/cards.js';
 import { profile } from '../data/profile';
 
 interface Props {
@@ -12,8 +13,7 @@ const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, categories, heroImage, heroImageAlt } = post.data;
 const dateStr = pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-// Social preview: use the post's hero image (resized for OG cards) when it
-// has one, falling back to the site default in Seo.astro otherwise.
+// For search engines. Link previews use the card from src/share instead.
 const ogHero = heroImage
   ? await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })
   : undefined;
@@ -35,7 +35,10 @@ const jsonLd = {
   title={`${title} · Kireeti Varma`}
   description={description}
   ogType="article"
-  ogImage={ogHero?.src}
+  ogTitle={title}
+  ogDescription={POST_TEXT[post.id as keyof typeof POST_TEXT] ?? description}
+  ogImage={`/share/post/${post.id}.jpg`}
+  ogImageAlt={`Article by Kireeti Varma: ${title}`}
   publishedTime={pubDate}
   jsonLd={jsonLd}
 >

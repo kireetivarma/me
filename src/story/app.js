@@ -13,7 +13,7 @@ import{where}from'./region.js';
  * @param {HTMLElement} host  element that holds the shadow root
  * @param {ShadowRoot} root   shadow root with the shell markup
  * @param {HTMLElement} page  the real page
- * @param {{id:string,press:object[],calendly:string,email:string}} data
+ * @param {{id:string,press:object[],follow:[string,[string,string][]][],calendly:string,email:string}} data
  */
 export function start(host,root,page,data){
 const id=data.id,PRESS=data.press;addPress(PRESS);
@@ -140,7 +140,7 @@ const paths=(set)=>{const a=new Path2D,b=new Path2D;for(const[iso,d]of MAP.land)
 const KIN='aslcpasifnsblpstacslbfpxnsbp',DEAL=(()=>{const g=[],use=Array(28).fill(0);for(let i=0;i<200;i++){const x=i%20,y=i/20|0;let best=0,low=1e9;for(let k=0;k<28;k++){let v=use[k]*4+(k*37+i*61)%17/4;for(let q=Math.max(0,i-84);q<i;q++){const dx=Math.abs(q%20-x),dy=y-(q/20|0);if(g[q]===k&&dx<5&&dy<4)v+=60;else if(KIN[g[q]]===KIN[k]&&dx+dy<2)v+=30}if(v<low){low=v;best=k}}g.push(best);use[best]++}return g})();
 const HERO=`<section class="scene" id="hero" style="height:760svh"><div class="stage"><canvas id="cam" aria-hidden="true"></canvas><div class="pad"><div class="words">
 <div class="w on"><h1><span class="huge">200M+</span>${split('people reached by products I shipped.')}</h1><p>I’m Kireeti Varma, a product leader. Each phone here is a million users.</p></div>
-<div class="w"><h2>${split(`From India to North America, Europe and Southeast Asia.`)}</h2><p>Same features, but built locally for you.</p>${logos(['oneplus','oppo','spotify','google','netflix','uber','snapchat','zomato','swiggy','blinkit','grab'])}<small>One dot is a million people. Dots are spread evenly, not by market.</small></div>
+<div class="w"><h2>${split(`From India to North America, Europe and Southeast Asia.`)}</h2><p>Same features, but built locally with the services you use.</p>${logos(['oneplus','oppo','spotify','google','netflix','uber','snapchat','zomato','swiggy','blinkit','grab'])}<small>One dot is a million people. Dots are spread evenly, not by market.</small></div>
 <div class="w"><h2>${split(`Every OnePlus device shipped with <em>my name</em> on it.`)}</h2><p>I was in the OxygenOS beta group before I joined OnePlus. The phone’s own contributors page credits me. <a href="https://x.com/kireetivarma/status/1303034215785619456" target="_blank" rel="noopener">My post from 2020</a></p>${logos(['oneplus'])}</div>
 <div class="w"><h2>${split(`<em>6 in 10</em> users had my feature on a locked screen.`)}</h2><p>Food tracking on the Always-on Display, among OnePlus monthly users at launch.*</p><small>Music shares the same screen. The ride screens are mockups.</small>${logos(['zomato','swiggy','spotify'])}</div></div>
 <div class="view"><div class="phone" id="hp"><div class="glass"><div class="ly on"><img class="full on" src="${img('aod-am')}" alt="A phone’s Always-on Display at 07:45"></div><div class="ly con"><img src="${img('contrib')}" alt="OxygenOS contributors page. @kireetivarma is highlighted"><i style="top:0;height:var(--a,60%)"></i><i style="bottom:0;height:var(--b,20%)"></i><s></s></div><div class="ly"><img class="full on" src="${img('aod-music')}" alt="Order arriving in 2 minutes on a locked phone"></div></div></div><img class="spc nm" src="${img('name')}" alt="@kireetivarma"></div></div>
@@ -176,13 +176,16 @@ const heroMount=el=>{
 
 /* ---------- the last screen: a chat that leads to a call or an email ---------- */
 const MAIL=data.email,ARROW='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+const FOLLOW=data.follow;
+/* name, viewBox, brand colour (none: takes the text colour), mark */
+const NET={x:['X','0 0 24 24','','M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z'],linkedin:['LinkedIn','0 0 256 256','#0A66C2','M218.123 218.127h-37.931v-59.403c0-14.165-.253-32.4-19.728-32.4-19.756 0-22.779 15.434-22.779 31.369v60.43h-37.93V95.967h36.413v16.694h.51a39.907 39.907 0 0 1 35.928-19.733c38.445 0 45.533 25.288 45.533 58.186l-.016 67.013ZM56.955 79.27c-12.157.002-22.014-9.852-22.016-22.009-.002-12.157 9.851-22.014 22.008-22.016 12.157-.003 22.014 9.851 22.016 22.008A22.013 22.013 0 0 1 56.955 79.27m18.966 138.858H37.95V95.967h37.97v122.16ZM237.033.018H18.89C8.58-.098.125 8.161-.001 18.471v219.053c.122 10.315 8.576 18.582 18.89 18.474h218.144c10.336.128 18.823-8.139 18.966-18.474V18.454c-.147-10.33-8.635-18.588-18.966-18.453'],producthunt:['Product Hunt','0 0 24 24','#DA552F','M13.604 8.4h-3.405V12h3.405c.995 0 1.801-.806 1.801-1.801 0-.993-.805-1.799-1.801-1.799zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.801V6h5.804c2.319 0 4.2 1.88 4.2 4.199 0 2.321-1.881 4.201-4.201 4.201z']};
 const CHIPS=['A new product from zero','A feature people ignore','A partner integration','A full-time role'];
-const END=(id,q,next,below)=>`<section class="scene" id="end"><div class="stage"><div class="chat" id="chat"><div class="room"><header><i>kv</i><div><b>Kireeti Varma</b><small>Product leader, Calgary</small></div><time>22:45</time></header>
+const END=(id,q,next,below)=>`<section class="scene" id="end"><div class="stage"><div class="last"><div class="chat" id="chat"><div class="room"><header><i>kv</i><div><b>Kireeti Varma</b><small>Product leader<span>, Calgary</span></small></div><a class="btn go" href="${book(id+'-end')}" target="_blank" rel="noopener" aria-label="Book a call">Book<span>&nbsp;a call</span></a><a class="ml" href="mailto:${MAIL}" aria-label="Email ${MAIL}"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></header>
 <div class="log" id="log" role="log" aria-label="Chat"></div>
 <form id="say"><label class="sr" for="msg">Your message</label><textarea id="msg" rows="1" maxlength="600" placeholder="Type what you want to build"></textarea><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div>
-<div class="sleep"><img src="${img('aod-pm')}" alt=""></div></div><button type="button" class="below" data-next>${ARROW}${below}</button></div></section>`;
+<div class="sleep"><img src="${img('aod-pm')}" alt=""></div></div><div class="fol">${FOLLOW.map(([who,l])=>`<div role="group" aria-label="Follow ${who}"><b>Follow ${who}</b><p>${l.map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${who==='me'?'Kireeti Varma':who} on ${NET[k][0]}"><svg viewBox="${NET[k][1]}" aria-hidden="true"${NET[k][2]?` style="fill:${NET[k][2]}"`:''}><path d="${NET[k][3]}"/></svg></a>`).join('')}</p></div>`).join('')}</div></div><button type="button" class="below" data-next>${ARROW}${below}</button></div></section>`;
 const chatMount=(el,id,q,next)=>{
- const box=$('#chat'),log=$('#log'),form=$('#say'),ta=$('#msg'),sleep=$('.sleep',el),below=$('.below',el);let began=false,step=0,idea='',alive=true;
+ const box=$('#chat'),log=$('#log'),form=$('#say'),ta=$('#msg'),sleep=$('.sleep',el),below=$('.below',el),fol=$('.fol',el);let began=false,step=0,idea='',alive=true;
  const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms)),down=()=>log.scrollTo({top:log.scrollHeight,behavior:calm?'instant':'smooth'});
  const add=(cls,fill)=>{const d=document.createElement('div');d.className='m '+cls;fill(d);log.append(d);down();return d};
  const you=t=>add('you',d=>d.textContent=t);
@@ -197,7 +200,7 @@ const chatMount=(el,id,q,next)=>{
   else if(step===1){step=2;ta.placeholder='Add anything else';finish(t.slice(0,60))}
   else{idea+='\n'+t;$$('.cta',log).forEach(e=>e.remove());finish('')}};
  form.onsubmit=e=>{e.preventDefault();send(ta.value)};ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(ta.value)}};ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};
- const run=p=>{const k=ease(seg(p,.02,.3)),out=seg(p,.68,.99);box.style.transform=`translateY(${(1-k)*3-out*8}%) scale(${mix(.6,1,k)-out*.06})`;sleep.style.opacity=1-seg(p,.2,.32);sleep.style.visibility=p>.32?'hidden':'visible';box.inert=p<.3||p>.8;below.style.opacity=seg(p,.34,.42)*(1-seg(p,.66,.74));below.style.pointerEvents=p>.36&&p<.7?'auto':'none';if(p>.2&&!began)begin();
+ const run=p=>{const k=ease(seg(p,.02,.3)),out=seg(p,.68,.99);box.style.transform=`translateY(${(1-k)*3-out*8}%) scale(${mix(.6,1,k)-out*.06})`;sleep.style.opacity=1-seg(p,.2,.32);sleep.style.visibility=p>.32?'hidden':'visible';box.inert=fol.inert=p<.3||p>.8;fol.style.opacity=seg(p,.24,.34)*(1-seg(p,.72,.86));fol.style.transform=`translateY(${(1-ease(seg(p,.24,.38)))*28}px)`;below.style.opacity=seg(p,.34,.42)*(1-seg(p,.66,.74));below.style.pointerEvents=p>.36&&p<.7?'auto':'none';if(p>.2&&!began)begin();
   page.style.transform=`translateY(${(1-ease(out))*100}%)`;page.style.borderRadius=(1-out)*36+'px';if(p>.992&&!calm||p>=.999)enterSite()};
  run.end=()=>alive=false;return run};
 const endStops=[{p:.46,from:.002,ms:1900},{p:1,ms:1500}];
@@ -242,18 +245,23 @@ const lifeMount=(el,tell)=>{
 /* ---------- engine: the scroll is never held; only the picture eases toward it ---------- */
 let now=[],last=[],live=false,view='';
 const nextB=$('#next'),ring=$('#next circle:last-of-type');
-const frame=()=>{let moving=false;const vh=innerHeight;scenes.forEach(([el,run],i)=>{const r=el.getBoundingClientRect(),goal=clamp(-r.top/(r.height-vh)),near=r.top<vh*1.1&&r.bottom>-vh*.1;now[i]=calm||last[i]===undefined?goal:now[i]+(goal-now[i])*.2;if(Math.abs(goal-now[i])>.0002){if(near)moving=true;else now[i]=goal}else now[i]=goal;if(now[i]!==last[i]&&(near||last[i]===undefined)){last[i]=now[i];run(now[i])}});
+/* On phones a stage is taller than the window, so it still fills the screen when the browser's toolbar shrinks. Progress is measured against the stage, which never changes size mid-scroll. */
+const tall=el=>el.firstElementChild.offsetHeight;
+const frame=()=>{let moving=false;const vh=innerHeight;scenes.forEach(([el,run],i)=>{const r=el.getBoundingClientRect(),goal=clamp(-r.top/(r.height-tall(el))),near=r.top<vh*1.1&&r.bottom>-vh*.1;now[i]=calm||last[i]===undefined?goal:now[i]+(goal-now[i])*.2;if(Math.abs(goal-now[i])>.0002){if(near)moving=true;else now[i]=goal}else now[i]=goal;if(now[i]!==last[i]&&(near||last[i]===undefined)){last[i]=now[i];run(now[i])}});
  if(!scenes.length){live=false;return}
- const mid=s=>{const e=$(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top<=vh*.5&&r.bottom>vh*.5};{const n=status(mid);text($('#where'),n);reached(n)};const pr=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-vh));ring.style.strokeDashoffset=(1-pr)*151;nextB.classList.toggle('gone',mid('#end'));
+ const mid=s=>{const e=$(s);if(!e)return false;const r=e.getBoundingClientRect();return r.top<=vh*.5&&r.bottom>vh*.5};{const n=status(mid);text($('#where'),n);reached(n)};const pr=clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-vh));ring.style.strokeDashoffset=(1-pr)*151;nextB.classList.toggle('gone',mid('#end'));tint(scenes.map(s=>s[0]).find(e=>{const r=e.getBoundingClientRect();return r.top<=vh*.5&&r.bottom>vh*.5}));
  $$('video').forEach(v=>{const r=v.getBoundingClientRect();if((r.bottom<0||r.top>vh)&&!v.paused)v.pause()});
  if(moving)requestAnimationFrame(frame);else live=false};
+/* The browser colours its own bars from the page behind them, so the page takes the colour of the screen being shown. */
+const bar=document.querySelector('meta[name=theme-color]')||document.head.appendChild(Object.assign(document.createElement('meta'),{name:'theme-color'}));let tinted='';
+const tint=el=>{const c=el?el.firstElementChild.style.getPropertyValue('--bg')||(isLight()?'#f6f7f9':'#050608'):'';if(c===tinted)return;tinted=c;doc.style.backgroundColor=document.body.style.backgroundColor=c;bar.content=c||(isLight()?'#f6f7f9':'#0d0f14')};
 const wake=()=>{if(!live){live=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',wake,{passive:true});let rz,rw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===rw&&root.activeElement?.id==='msg')return;rw=innerWidth;scenes.forEach(s=>s[1].meas&&s[1].meas());last=[];wake()},120)});
 
 /* next screen: glide to the following stop slowly enough for its animation to play. Any touch, wheel or key takes over. */
 function halt(){if(glide){cancelAnimationFrame(glide);glide=0;nextB.classList.remove('run')}}
 const jump=y=>scrollTo({top:y,behavior:'instant'});
-const spots=()=>scenes.flatMap(([el,,st])=>{const t=el.offsetTop,h=el.offsetHeight-innerHeight;return st.map(s=>({y:t+h*s.p,from:s.from==null?null:t+h*s.from,ms:s.ms}))});
+const spots=()=>scenes.flatMap(([el,,st])=>{const t=el.offsetTop,h=el.offsetHeight-tall(el);return st.map(s=>({y:t+h*s.p,from:s.from==null?null:t+h*s.from,ms:s.ms}))});
 let target=null;
 const step=dir=>{const l=spots(),y0=scrollY;let fast=false,s;
  if(glide&&target&&dir>0){s=target;fast=true}else s=dir>0?l.find(s=>s.y>y0+innerHeight*.12):l.filter(s=>s.y<y0-innerHeight*.12).pop();
@@ -269,7 +277,7 @@ addEventListener('keydown',e=>{const el=e.composedPath()[0];if(el.closest?.('inp
 const store={get(){try{return localStorage.getItem('kv-mode')}catch{return null}},set(v){try{localStorage.setItem('kv-mode',v)}catch{}}};
 let arrived=false;
 const mark=m=>{host.dataset.mode=doc.dataset.view=m;page.inert=m==='story';history.scrollRestoration=m==='story'?'manual':'auto';$('#m-story').setAttribute('aria-pressed',m==='story');$('#m-read').setAttribute('aria-pressed',m==='read')};
-const clear=()=>{halt();scenes.forEach(s=>s[1].end&&s[1].end());scenes=[];now=[];last=[];repaint.length=0;app.innerHTML=''};
+const clear=()=>{halt();scenes.forEach(s=>s[1].end&&s[1].end());scenes=[];now=[];last=[];repaint.length=0;app.innerHTML='';tint()};
 const enterSite=()=>{if(host.dataset.mode==='read')return;arrived=true;clear();mark('read');page.style.cssText='';jump(0)};
 const read=place=>{clear();mark('read');page.style.cssText='';jump(place*(doc.scrollHeight-innerHeight))};
 const story=at=>{clear();mark('story');page.style.transform='translateY(100%)';status=()=>'';id==='home'||id==='about'?views[id]():views.work(id);if(at==='end'){const s=spots();jump(s[s.length-2].y)}else jump(0);live=false;wake()};

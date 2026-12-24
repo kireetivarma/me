@@ -17,7 +17,12 @@ const press = id === 'home' ? all : all.filter((p) => p.w === id);
 const project = (S as Record<string, { ch: { h: string }[] }>)[id];
 if (id !== 'home' && id !== 'about' && !project) throw new Error(`No story for "${id}". Add one in src/story/stories.js.`);
 const first = id === 'home' ? '' : id === 'about' ? LIFE[0].h : project.ch[0].h;
-const data = JSON.stringify({ id, press, calendly: profile.social.calendly, email: profile.email }).replace(/</g, '\\u003c');
+const { x, linkedin, productHunt, productfX, productfLinkedin, calendly } = profile.social;
+const follow = [
+  ['me', [['x', x], ['linkedin', linkedin], ['producthunt', productHunt]]],
+  ['Product f()', [['x', productfX], ['linkedin', productfLinkedin]]],
+];
+const data = JSON.stringify({ id, press, follow, calendly, email: profile.email }).replace(/</g, '\\u003c');
 ---
 
 <div id="story" data-mode="story">
@@ -48,7 +53,8 @@ const data = JSON.stringify({ id, press, calendly: profile.social.calendly, emai
   /* The page waits just below the screen, then slides up at the end of the story. */
   html[data-view='story'] #page {
     position: fixed;
-    inset: 0;
+    /* Runs on beneath a phone's floating address bar, where a fixed element would otherwise stop. */
+    inset: 0 0 -120px;
     z-index: 12;
     overflow: hidden;
     transform: translateY(100%);

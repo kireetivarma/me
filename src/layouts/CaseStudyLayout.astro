@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
+import { brief, workAlt } from '../share/cards.js';
 import MetricsBand from '../components/MetricsBand.astro';
 import SkillTags from '../components/SkillTags.astro';
 import Announcements from '../components/Announcements.astro';
@@ -63,7 +64,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout story={entry.id} title={`${seoTitle ?? title} · Kireeti Varma`} description={summary} accent={accent} jsonLd={jsonLd} ogImage={`/og/${entry.id}.png`}>
+<BaseLayout story={entry.id} title={`${seoTitle ?? title} · Kireeti Varma`} description={summary} accent={accent} jsonLd={jsonLd} ogTitle={seoTitle ?? title} ogDescription={brief(summary)} ogImage={`/share/work/${entry.id}.jpg`} ogImageAlt={workAlt(entry.id)}>
   <article>
     <header class="cs-header">
       <div class="cs-ambient" aria-hidden="true"><Art size="ambient" /></div>

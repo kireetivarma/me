@@ -1,9 +1,10 @@
 /**
  * Post-build sanity checks. Fails the build if a critical artifact is missing.
  */
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import * as cheerio from 'cheerio';
+import sharp from 'sharp';
 
 const dist = new URL('../dist', import.meta.url).pathname;
 const errors = [];
@@ -62,8 +63,25 @@ for (const f of new Set([...logos, ...screens, 'img/screens.webp', 'img/states.w
   if (!existsSync(join(dist, 'story', f))) errors.push(`missing dist/story/${f}`);
 }
 
+// Link previews: every page needs a title, a description and its own 1200 x 630 picture that exists.
+const cards = new Map();
+for (const f of readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'))) {
+  const $ = cheerio.load(readFileSync(join(dist, f), 'utf8'));
+  if ($('meta[http-equiv="refresh"]').length) continue;
+  const og = (p) => $(`meta[property="og:${p}"]`).attr('content') ?? '';
+  const file = og('image').replace('https://kireetivarma.me/', '');
+  if (!og('title') || !og('description') || !og('image:alt')) errors.push(`${f}: link preview text missing`);
+  if (/…$/.test(og('description'))) errors.push(`${f}: link preview description is cut off. Add one to POST_TEXT in src/share/cards.js`);
+  if (!existsSync(join(dist, file))) { errors.push(`${f}: link preview picture missing (${file})`); continue; }
+  const { width, height, size } = { ...(await sharp(join(dist, file)).metadata()), size: statSync(join(dist, file)).size };
+  if (width !== 1200 || height !== 630) errors.push(`${f}: link preview is ${width}x${height}, not 1200x630`);
+  if (size > 300_000) errors.push(`${f}: link preview is over 300 KB, too big for WhatsApp`);
+  if (f !== '404.html' && cards.has(file)) errors.push(`${f}: shares its link preview with ${cards.get(file)}`);
+  if (f !== '404.html') cards.set(file, f);
+}
+
 if (errors.length) {
   console.error('verify-dist FAILED:\n' + errors.map((e) => `  - ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`verify-dist OK — ${slugs.length} posts, CNAME, feeds and core pages present.`);
+console.log(`verify-dist OK — ${slugs.length} posts, CNAME, feeds, core pages and ${cards.size} link previews present.`);
