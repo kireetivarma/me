@@ -1,8 +1,8 @@
 <div id="consent-banner" style="display:none" role="region" aria-label="Analytics choice">
   <p class="cb-text">Can I use analytics cookies to see how this site is used? They stay off unless you say OK.</p>
   <div class="cb-actions">
-    <button type="button" id="cb-accept" class="cb-btn">OK</button>
     <button type="button" id="cb-decline" class="cb-btn">No thanks</button>
+    <button type="button" id="cb-accept" class="cb-btn">OK</button>
   </div>
 </div>
 
@@ -34,7 +34,7 @@
     bottom: 1.2rem;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--bg-card);
+    background: linear-gradient(var(--bg-card), var(--bg-card)), var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 0.65rem 1rem;
@@ -57,6 +57,7 @@
     display: flex;
     gap: 0.4rem;
     flex-shrink: 0;
+    margin-left: auto;
   }
   .cb-btn {
     font-size: var(--text-xs);
