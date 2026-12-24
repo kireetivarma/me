@@ -1,21 +1,24 @@
 ---
 import { profile } from '../data/profile';
-import * as simpleIcons from 'simple-icons';
+import { BR } from '../story/stories.js';
 
-interface IconDef {
-  path: string;
-  hex: string;
-  title: string;
-}
+/** One entry of the logo list shared with View: a vector path (v, d, h), a file in /public/story/logo (i, x), or a name. */
+interface Mark { n: string; v?: string; d?: string; h?: string; i?: string; x?: string; p?: number; b?: string }
+
+const marks = Object.values(BR as Record<string, Mark>);
+const plain = (t: string) => t.toLowerCase().replace(/^the | collective$/g, '').replace(/[^a-z0-9]/g, '');
+const same = (a: string, b: string) => plain(a) === plain(b);
 
 const cells = profile.brands.map((b) => {
-  const icon = 'icon' in b && b.icon ? ((simpleIcons as Record<string, unknown>)[b.icon] as IconDef | undefined) : undefined;
+  const mark = marks.find((m) => same(m.n, b.name));
   const internalHref = 'slug' in b && b.slug ? `/work/${b.slug}/` : undefined;
   const externalHref = 'externalUrl' in b && b.externalUrl ? b.externalUrl : undefined;
+  const yellow = mark?.h === '#FFFC00';
   return {
     name: b.name,
-    path: icon?.path,
-    color: icon ? `#${icon.hex}` : ('color' in b ? b.color : undefined),
+    mark,
+    fill: yellow ? '#000' : mark?.h,
+    tile: mark?.b ?? (yellow ? '#FFFC00' : '#fff'),
     href: internalHref ?? externalHref,
     external: !internalHref && Boolean(externalHref),
   };
@@ -35,14 +38,16 @@ const cells = profile.brands.map((b) => {
           const rel = b.external ? 'noopener' : undefined;
           const target = b.external ? '_blank' : undefined;
           return (
-            <Tag class="brand-cell" href={b.href} target={target} rel={rel} style={b.color ? `--brand:${b.color}` : undefined} title={b.name}>
-              {b.path ? (
-                <svg viewBox="0 0 24 24" class="brand-logo" role="img" aria-label={b.name}>
-                  <path d={b.path} />
-                </svg>
-              ) : (
-                <span class="brand-name">{b.name}</span>
-              )}
+            <Tag class="brand-cell" href={b.href} target={target} rel={rel} title={b.name}>
+              <span class:list={['brand-tile', { pad: !b.mark?.i || b.mark.p }]} style={`background:${b.tile}`}>
+                {b.mark?.d ? (
+                  <svg viewBox={b.mark.v} role="img" aria-label={b.name}><path d={b.mark.d} fill={b.fill} /></svg>
+                ) : b.mark?.i ? (
+                  <img src={`/story/logo/${b.mark.i}.${b.mark.x ?? 'webp'}`} alt={b.name} loading="lazy" decoding="async" />
+                ) : (
+                  <span class="brand-name">{b.name}</span>
+                )}
+              </span>
             </Tag>
           );
         })
@@ -66,12 +71,11 @@ const cells = profile.brands.map((b) => {
     .brand-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
   .brand-cell {
-    --brand: var(--text-1);
     background: var(--bg);
-    padding: 1.7rem 0.6rem;
+    padding: 1.4rem 0.6rem;
     display: grid;
     place-items: center;
-    min-height: 86px;
+    min-height: 92px;
     text-decoration: none;
     transition: background 0.3s;
   }
@@ -79,29 +83,39 @@ const cells = profile.brands.map((b) => {
   .brand-cell:focus-visible {
     background: var(--bg-card-hover);
   }
-  .brand-logo {
-    width: 34px;
-    height: 34px;
+  /* Same tiles as the logos in View: official colours on white, or on the brand's own colour. */
+  .brand-tile {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-1) 13%, transparent);
+    transition: transform 0.3s;
   }
-  .brand-logo path {
-    fill: var(--text-3);
-    transition: fill 0.3s;
+  .brand-cell:hover .brand-tile,
+  .brand-cell:focus-visible .brand-tile {
+    transform: translateY(-2px) scale(1.04);
   }
-  .brand-cell:hover .brand-logo path,
-  .brand-cell:focus-visible .brand-logo path {
-    fill: var(--brand);
+  .brand-tile.pad { padding: 0 9px; }
+  .brand-tile svg { height: 26px; width: auto; max-width: 74px; }
+  .brand-tile img { height: 44px; width: auto; max-width: min(100%, 128px); object-fit: contain; }
+  @media (max-width: 819px) {
+    .brand-tile { height: 38px; min-width: 38px; border-radius: 11px; }
+    .brand-tile img { height: 38px; max-width: 104px; }
+    .brand-cell { padding-inline: 0.35rem; }
   }
+  .brand-tile.pad img { height: 26px; }
   .brand-name {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--text-sm);
-    color: var(--text-3);
+    color: #0f131a;
     letter-spacing: 0.01em;
-    transition: color 0.3s;
-    text-align: center;
   }
-  .brand-cell:hover .brand-name,
-  .brand-cell:focus-visible .brand-name {
-    color: var(--brand);
+  @media (prefers-reduced-motion: reduce) {
+    .brand-tile { transition: none; }
   }
 </style>

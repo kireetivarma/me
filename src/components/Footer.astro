@@ -11,6 +11,7 @@ const year = new Date().getFullYear();
       <li><a href={profile.social.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href={profile.social.x} target="_blank" rel="noopener">X</a></li>
       <li><a href="/rss.xml">RSS</a></li>
+      <li><button type="button" data-analytics-choice>Analytics choice</button></li>
     </ul>
   </div>
 </footer>
@@ -34,15 +35,25 @@ const year = new Date().getFullYear();
   }
   .footer-links {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
     list-style: none;
   }
-  .footer-links a {
+  .footer-links button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .footer-links a,
+  .footer-links button {
     color: var(--text-2);
     font-size: var(--text-sm);
     text-decoration: none;
   }
-  .footer-links a:hover {
+  .footer-links a:hover,
+  .footer-links button:hover {
     color: var(--text-1);
   }
 </style>

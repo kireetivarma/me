@@ -33,7 +33,8 @@ export function initAnalytics() {
 
       // key events
       if (href.includes('calendly.com')) {
-        track('book_call', { page_path: location.pathname });
+        // utm_content says which button it was, such as "labh" or "home-chat"
+        track('book_call', { page_path: location.pathname, source: new URL(href).searchParams.get('utm_content') ?? 'page' });
       } else if (href.startsWith('mailto:')) {
         track('email_click', { page_path: location.pathname });
       } else if (/resume.*\.pdf/i.test(href)) {

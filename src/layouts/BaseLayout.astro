@@ -56,18 +56,47 @@ const { accent, story, ...seo } = Astro.props;
     <Seo {...seo} />
     {accent && <style set:html={`:root{--accent:${accent}}`}></style>}
 
-    <!-- Google Analytics 4 -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-H9B2C9ETDC"></script>
+    <!-- Google Analytics 4. In Europe nothing loads, and no cookie is set, until the visitor says OK. See ConsentBanner. -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      // Start in denied mode if an EU user previously opted out; granted otherwise.
-      var _c = typeof localStorage !== 'undefined' ? localStorage.getItem('ga_consent') : null;
-      gtag('consent', 'default', { analytics_storage: _c === 'denied' ? 'denied' : 'granted' });
-      gtag('js', new Date());
-      gtag('config', 'G-H9B2C9ETDC');
+      (function () {
+        var ID = 'G-H9B2C9ETDC', choice = null, tz = '', loaded = false;
+        try { choice = localStorage.getItem('ga_consent'); } catch (e) {}
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        // EU, EEA, UK and Switzerland, with their islands and overseas regions. No time zone at all: ask.
+        var europe = !tz || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^America\/(Martinique|Guadeloupe|Cayenne|Marigot)$|^Indian\/(Reunion|Mayotte)$/.test(tz);
+        var kv = (window.kvAnalytics = {
+          ask: europe && choice !== 'granted' && choice !== 'denied',
+          on: function () {
+            window['ga-disable-' + ID] = false;
+            if (loaded) return;
+            loaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+            window.gtag('js', new Date());
+            window.gtag('config', ID);
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+            document.head.appendChild(s);
+          },
+          off: function () {
+            window['ga-disable-' + ID] = true;
+            loaded = false;
+            window.gtag = undefined;
+            // Remove cookies set earlier, on this host and its parent domain.
+            document.cookie.split(';').forEach(function (c) {
+              var n = c.split('=')[0].trim();
+              if (n.indexOf('_ga') !== 0) return;
+              ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+                document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+              });
+            });
+          },
+        });
+        if (choice === 'granted' || (!europe && choice !== 'denied')) kv.on();
+        else kv.off();
+      })();
     </script>
   </head>
   <body>
