@@ -31,6 +31,7 @@ export function initAnalytics() {
         return;
       }
 
+      const account = /productf/i.test(href) ? 'productf' : 'kireeti';
       // key events
       if (href.includes('calendly.com')) {
         // utm_content says which button it was, such as "labh" or "home-chat"
@@ -40,9 +41,11 @@ export function initAnalytics() {
       } else if (/resume.*\.pdf/i.test(href)) {
         track('resume_download', { file_name: 'resume' });
       } else if (href.includes('linkedin.com')) {
-        track('social_click', { platform: 'linkedin' });
+        track('social_click', { platform: 'linkedin', account });
       } else if (href.includes('x.com') || href.includes('twitter.com')) {
-        track('social_click', { platform: 'x' });
+        track('social_click', { platform: 'x', account });
+      } else if (href.includes('producthunt.com')) {
+        track('social_click', { platform: 'producthunt', account });
       } else if (a.closest('.project-card, .lead, .index')) {
         const m = href.match(/\/work\/([^/]+)\//);
         track('select_work', { item_id: m ? m[1] : href });
