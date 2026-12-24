@@ -7,6 +7,7 @@
 | `stories.js` | All copy, chapters, brand marks and links. Edit text here. |
 | `app.js` | The engine: scenes, scrolling, the next arrow, the chat ending, the switch. |
 | `app.css` | Styles. They live in a shadow root, so they can't affect the site. |
+| `region.js` | The visitor's country, from the device's time zone, for the Impact screen. Rupee conversions are fixed rates, so refresh them now and then. |
 | `press.ts` | Press clippings, built from `data/press.ts` and each case study's `coverage`. |
 | `points.json` | 200 dots, spread evenly over the reach countries (not by market). |
 | `../components/StoryMode.astro` | Mounts the layer on a page. |
