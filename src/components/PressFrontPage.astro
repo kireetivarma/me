@@ -16,12 +16,13 @@ const logo = (name: string) => files[`../assets/press/${name}.svg`];
 
 const stories = press.map((s) => {
   const project = projects.find((p) => p.id === s.slug)?.data;
-  const entry = project?.coverage.find((c) => c.outlet === s.outlet);
+  const entry = s.entry ?? project?.coverage.find((c) => c.outlet === s.outlet);
   if (!entry?.date || !entry.author || !entry.highlight || !entry.summary || !entry.stat) {
     throw new Error(`Press story "${s.id}": its coverage entry in work/${s.slug}.mdx needs date, author, highlight, summary and stat.`);
   }
   const icon = s.icon ? (simpleIcons as unknown as Record<string, { path: string } | undefined>)[s.icon] : undefined;
-  return { ...s, ...entry, call: project?.decision, date: entry.date, stat: entry.stat, iconPath: icon?.path, logo: logo(s.id), logoDark: logo(`${s.id}-dark`) ?? logo(s.id) };
+  const more = s.more ?? { url: `/work/${s.slug}/`, text: 'See the case study →' };
+  return { ...s, ...entry, more, call: project?.decision, date: entry.date, stat: entry.stat, iconPath: icon?.path, logo: logo(s.id), logoDark: logo(`${s.id}-dark`) ?? logo(s.id) };
 });
 
 const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -31,7 +32,7 @@ const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 <section class="section press" id="press" aria-labelledby="press-title">
   <div class="container">
     <h2 class="section-title reveal" id="press-title">In the press</h2>
-    <p class="section-sub reveal">Ten stories on products I worked on. Pick a publisher to open its story.</p>
+    <p class="section-sub reveal">Thirteen stories on products I worked on, and one on how I was hired. Pick a publisher to open its story.</p>
 
     <div class="press-desk" data-press>
       <div class="press-rail" role="tablist" aria-label="Publishers">
@@ -124,15 +125,17 @@ const isoDate = (d: Date) => d.toISOString().slice(0, 10);
                     <b>{s.stat.value.replace(/\*$/, '')}{s.stat.value.endsWith('*') && <sup>*</sup>}</b>
                     <span>{s.stat.label}</span>
                   </p>
-                  <p class="figure-note">
-                    From my case study, not the article.{s.stat.value.endsWith('*') && ' *Directional.'}
-                  </p>
+                  {s.slug && (
+                    <p class="figure-note">
+                      From my case study, not the article.{s.stat.value.endsWith('*') && ' *Directional.'}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <footer class="links">
                 <a href={s.url} target="_blank" rel="noopener" data-press-article={s.outlet}>Read the article ↗</a>
-                <a href={`/work/${s.slug}/`}>See the case study →</a>
+                <a href={s.more.url}>{s.more.text}</a>
               </footer>
             </article>
           ))

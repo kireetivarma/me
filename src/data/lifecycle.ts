@@ -167,7 +167,7 @@ export const lifecycle: ProjectCoverage[] = [
       design: 'Supported visual design of the AOD overlay notification system',
       build: 'Co-built the notification pipeline with platform engineering',
       test: 'Supported compatibility testing across AOD hardware variants',
-      launch: 'Led the industry-first food delivery AOD feature launch',
+      launch: 'Led the launch of India’s first food delivery tracking on the AOD',
       ops: 'Co-managed partner integrations and monitored live alert reliability',
     },
   },

@@ -46,6 +46,8 @@ export function initAnalytics() {
         track('social_click', { platform: 'x', account });
       } else if (href.includes('producthunt.com')) {
         track('social_click', { platform: 'producthunt', account });
+      } else if (href.includes('community.oneplus.com/user/')) {
+        track('social_click', { platform: 'oneplus_community', account });
       } else if (a.closest('.project-card, .lead, .index')) {
         const m = href.match(/\/work\/([^/]+)\//);
         track('select_work', { item_id: m ? m[1] : href });

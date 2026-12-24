@@ -17,9 +17,9 @@ const press = id === 'home' ? all : all.filter((p) => p.w === id);
 const project = (S as Record<string, { ch: { h: string }[] }>)[id];
 if (id !== 'home' && id !== 'about' && !project) throw new Error(`No story for "${id}". Add one in src/story/stories.js.`);
 const first = id === 'home' ? '' : id === 'about' ? LIFE[0].h : project.ch[0].h;
-const { x, linkedin, productHunt, productfX, productfLinkedin, calendly } = profile.social;
+const { x, linkedin, productHunt, oneplus, productfX, productfLinkedin, calendly } = profile.social;
 const follow = [
-  ['me', [['x', x], ['linkedin', linkedin], ['producthunt', productHunt]]],
+  ['me', [['x', x], ['linkedin', linkedin], ['producthunt', productHunt], ['oneplus', oneplus]]],
   ['Product f()', [['x', productfX], ['linkedin', productfLinkedin]]],
 ];
 const data = JSON.stringify({ id, press, follow, calendly, email: profile.email }).replace(/</g, '\\u003c');
