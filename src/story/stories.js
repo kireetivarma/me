@@ -48,14 +48,14 @@ const S={
  {n:'The choice',bg:'#111318',h:'I picked the hardest screen.',p:'It’s the only one you can read without touching the phone.',s:FREE('strike',[['Richer notifications','You still have to wake and unlock to read them.'],['A card on Shelf','Needs the phone unlocked and opened.'],['The Always-on Display','Few pixels, little battery, a new data deal with each partner.']])},
  {n:'The build',bg:'#000',h:'Every step, at a glance.',p:'Order placed. Preparing. On the way. Live from the restaurant, on a screen that never fully wakes.',fact:'I led the talks with Zomato and Swiggy and defined the live data they send.',s:PHONE('aod')},
  {n:'The impact',bg:'#1c0508',h:'The answer was already on the table.',p:'60% of monthly users reached at launch.* A first in India, covered by Business Standard.',s:FREE('dots',6,'6 in 10 monthly users at launch*')}]},
-'product-f':{name:'Product f()',time:1330,thumb:'pf-fn',bg:'#071019',ask:'Product teams use 50+ tools. Why does none of them remember?',res:['50+','beta signups'],cta:'Want this for your product team?',
+'product-f':{name:'Product f()',time:1330,thumb:'pf-fn',bg:'#071019',ask:'Product teams use 50+ tools. Why does none of them remember?',res:['100','beta users'],cta:'Want this for your product team?',
  home:{h:'I’m building this now.',p:'Product f(): an AI operating system for product teams. Every capability is a function, and all of them share one memory.',link:'What does it remember?',s:LAP('video')},
  ch:[
  {n:'The problem',bg:'#05080d',h:'Every AI chat starts from zero.',p:'Teams switch between 50+ tools. Research dies in transcripts. Decisions vanish into threads.',s:FREE('chips',['Interview notes','Jira','GA4','Slack thread','PRD v7','Notion','Support tickets','Last week’s decision','Mixpanel','A spreadsheet'])},
  {n:'The memory',bg:'#0a0b1c',h:'So I gave it a brain.',p:'Nine kinds of memory: who you are, what you’ve learned, what you decided and why.',fact:'Each function gets only the memory it needs.',s:PHONE('img','pf-brain')},
  {n:'The functions',bg:'#06110f',h:'Ask for the outcome, not a prompt.',p:'Competitor reports, interview synthesis, market briefs. Each one is a function you run.',s:PHONE('img','pf-fn')},
  {n:'The human',bg:'#0c0f14',h:'It suggests. A person decides.',p:'Evidence comes before action, and people sign off at the moments that matter.',s:PHONE('img','pf-ai')},
- {n:'Now',bg:'#020304',h:'In private beta.',p:'50+ signups so far, designed and built solo.',more:['Join early access','https://productf.io'],s:LAP('video')}]},
+ {n:'Now',bg:'#020304',h:'In private beta.',p:'100 beta users so far, designed and built solo.',more:['Join early access','https://productf.io'],s:LAP('video')}]},
 'live-alerts-shelf-food-transit-music':{name:'Live Alerts',os:'OxygenOS 15 and 16 · 2024–2025',thumb:'shelf15',bg:'#4b515c',ask:'How do you open a phone to other companies’ apps?',res:['2 phases','cards, then Live Alerts'],cta:'Opening your platform to partners?',
  home:{h:'Dinner, a ride, a song. One glance.',p:'OxygenOS 16 opened Live Alerts to food, transit and music partners.',link:'How did partners get in?',s:PHONE('alert')},
  ch:[
