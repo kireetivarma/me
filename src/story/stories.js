@@ -48,14 +48,14 @@ const S={
  {n:'The choice',bg:'#111318',h:'I picked the hardest screen.',p:'It’s the only one you can read without touching the phone.',s:FREE('strike',[['Richer notifications','You still have to wake and unlock to read them.'],['A card on Shelf','Needs the phone unlocked and opened.'],['The Always-on Display','Few pixels, little battery, a new data deal with each partner.']])},
  {n:'The build',bg:'#000',h:'Every step, at a glance.',p:'Order placed. Preparing. On the way. Live from the restaurant, on a screen that never fully wakes.',fact:'I led the talks with Zomato and Swiggy and defined the live data they send.',s:PHONE('aod')},
  {n:'The impact',bg:'#1c0508',h:'The answer was already on the table.',p:'60% of monthly users reached at launch.* A first in India, covered by Business Standard.',s:FREE('dots',6,'6 in 10 monthly users at launch*')}]},
-'product-f':{name:'Product f()',time:1330,thumb:'pf-fn',bg:'#071019',ask:'Product teams use 50+ tools. Why does none of them remember?',res:['50+','beta signups'],cta:'Want this for your product team?',
- home:{h:'Tonight, I’m building this.',p:'Product f(): an AI operating system for product teams. Every capability is a function, and all of them share one memory.',link:'What does it remember?',s:LAP('video')},
+'product-f':{name:'Product f()',time:1330,thumb:'pf-fn',bg:'#071019',ask:'Product teams use 50+ tools. Why does none of them remember?',res:['100','beta users'],cta:'Want this for your product team?',
+ home:{h:'I’m building this now.',p:'Product f(): an AI operating system for product teams. Every capability is a function, and all of them share one memory.',link:'What does it remember?',s:LAP('video')},
  ch:[
  {n:'The problem',bg:'#05080d',h:'Every AI chat starts from zero.',p:'Teams switch between 50+ tools. Research dies in transcripts. Decisions vanish into threads.',s:FREE('chips',['Interview notes','Jira','GA4','Slack thread','PRD v7','Notion','Support tickets','Last week’s decision','Mixpanel','A spreadsheet'])},
  {n:'The memory',bg:'#0a0b1c',h:'So I gave it a brain.',p:'Nine kinds of memory: who you are, what you’ve learned, what you decided and why.',fact:'Each function gets only the memory it needs.',s:PHONE('img','pf-brain')},
  {n:'The functions',bg:'#06110f',h:'Ask for the outcome, not a prompt.',p:'Competitor reports, interview synthesis, market briefs. Each one is a function you run.',s:PHONE('img','pf-fn')},
  {n:'The human',bg:'#0c0f14',h:'It suggests. A person decides.',p:'Evidence comes before action, and people sign off at the moments that matter.',s:PHONE('img','pf-ai')},
- {n:'Now',bg:'#020304',h:'In private beta.',p:'50+ signups so far, designed and built solo.',more:['Join early access','https://productf.io'],s:LAP('video')}]},
+ {n:'Now',bg:'#020304',h:'In private beta.',p:'100 beta users so far, designed and built solo.',more:['Join early access','https://productf.io'],s:LAP('video')}]},
 'live-alerts-shelf-food-transit-music':{name:'Live Alerts',os:'OxygenOS 15 and 16 · 2024–2025',thumb:'shelf15',bg:'#4b515c',ask:'How do you open a phone to other companies’ apps?',res:['2 phases','cards, then Live Alerts'],cta:'Opening your platform to partners?',
  home:{h:'Dinner, a ride, a song. One glance.',p:'OxygenOS 16 opened Live Alerts to food, transit and music partners.',link:'How did partners get in?',s:PHONE('alert')},
  ch:[
@@ -113,16 +113,16 @@ const S={
  {n:'The problem',bg:'#06101f',h:'Films are cast through posters and forwards.',p:'Crew lists live in spreadsheets. Talent without contacts never hears about the work.',s:FREE('chips',['Casting poster','WhatsApp forward','Crew sheet.xlsx','Audition clip 14','Travel plan','Call sheet','Unread CVs'])},
  {n:'The choice',bg:'#2a63b4',h:'Free for talent. Forever.',p:'Productions only pay if the right people are on the other end of the call.',s:LAP('img','art-pro-studio-space')},
  {n:'The impact',bg:'#040b16',h:'Casting, crew and auditions, live online.',p:'I founded it, designed it and built it with AI.',s:FREE('nums',[['100+','beta users'],['Live','online auditions'],['Free','for talent, forever']])}]},
-'reporting-hub':{name:'The Reporting Hub',thumb:'rh-2',lap:1,bg:'#e8a21a',ask:'How do you help users you can’t see?',res:['30+','countries it runs in today'],cta:'Is your product hard to explain?',
- home:{h:'If you can’t see the user, the product must teach.',p:'It runs on clients’ own servers, so I moved the answers out of the docs and into the screen.',link:'How do you design blind?',src:'thereportinghub.com',s:LAP('seq',['rh-1','rh-2'])},
+'reporting-hub':{name:'The Reporting Hub',thumb:'rh-2',lap:1,bg:'#e8a21a',ask:'Where are the gaps in a product people already pay for?',res:['30+','countries it runs in today'],cta:'Need a design audit?',
+ home:{h:'Find the gaps. Then build the design system.',p:'Consulting for a B2B SaaS business intelligence platform. I ran the design audit, then built the design system to close what it found.',link:'What did the audit find?',src:'thereportinghub.com',s:LAP('seq',['rh-1','rh-2'])},
  ch:[
- {n:'The problem',bg:'#1a1203',h:'The answers were in the docs. The users weren’t.',p:'The product runs on clients’ own servers. No usage data comes back, and there’s no chat support.',s:FREE('strike',[['Send people to the docs','They don’t leave the product to read.'],['A bespoke design system','A lean team couldn’t maintain it.'],['Teach inside the product','Hints where they’re needed, on Bootstrap 5.']])},
- {n:'The build',bg:'#e8a21a',h:'Let the interface explain itself.',p:'An accessibility audit, a component library and specs the developers could build from.',s:LAP('seq',['rh-1','rh-2']),src:'thereportinghub.com'},
+ {n:'The audit',bg:'#1a1203',h:'First, find the gaps.',p:'The platform had paying customers, but no time for design. I audited the interface end to end, accessibility included.',s:FREE('strike',[['Answers hidden in the docs','Users don’t leave the product to read.'],['Custom parts, built fast','Design and code had no shared language.'],['One design system','Hints on the screen, and a spec for every custom part.']])},
+ {n:'The design system',bg:'#e8a21a',h:'Then build the system that closes them.',p:'A component library on Bootstrap 5, with specs a small team could build from and maintain.',s:LAP('seq',['rh-1','rh-2']),src:'thereportinghub.com'},
  {n:'The impact',bg:'#120c02',h:'A shared language for design and code.',p:'“Kireeti is a great UI/UX designer with a strong focus on product improvement.” Brian DeLuca, founder and CEO.',s:FREE('nums',[['30+','countries it runs in today'],['1','design system'],['WCAG','accessibility audit']])}]}
 };
 /* Projects in the home View, in order. The rest keep their own pages and stay in the menu. */
-const DAY=['food-delivery-aod','live-alerts-shelf-food-transit-music','oneplus-shelf','oneplus-scout','nearby-charging-stations','imux','labh'];
-const ORDER=[...DAY,'cabdost','product-f','petfolk','pro-studio-space','spotify-on-shelf','itihasa-collective','reporting-hub','station91','swasth','incola','tymline'];
+const DAY=['product-f','reporting-hub','imux','food-delivery-aod','oneplus-shelf','oneplus-scout','live-alerts-shelf-food-transit-music','labh'];
+const ORDER=[...DAY,'nearby-charging-stations','cabdost','petfolk','pro-studio-space','spotify-on-shelf','itihasa-collective','station91','swasth','incola','tymline'];
 const LIFE=[
  {n:'About me',at:[500,190,1],h:'I started with pixels. Then platforms. Now intelligence.',p:'I’m Kireeti Varma Dendukuri, a product leader in Calgary. Twelve years, one map.',all:1},
  {n:'Startup Village',at:[722,212,17],hub:'bangalore',path:1,c:['vizag','kochi','bangalore'],r:['IN'],lg:['village'],h:'From Vizag to Kochi to Bengaluru.',p:'I oversaw 150+ startups build, fail or pivot at Startup Village, Vizag. Then I helped build India’s first online incubator, SV.CO.',fact:'2014 to 2017. 500+ founders came through the programme.'},
